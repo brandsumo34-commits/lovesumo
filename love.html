@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Dearest Sumo ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(255, 182, 193, 0.2) 0%, transparent 36%),
+        radial-gradient(circle at 18% 85%, rgba(168, 85, 247, 0.24) 0%, transparent 48%),
+        radial-gradient(ellipse at bottom, #21183d 0%, #07060f 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      text-align: center;
+      padding: 36px 20px 84px;
+      position: relative;
+      user-select: none;
+    }
+
+    .moon {
+      position: fixed;
+      top: 7%;
+      right: 8%;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fffdf5, #ffe4ec 55%, rgba(255, 182, 193, 0.22));
+      box-shadow: 0 0 42px rgba(255, 228, 236, 0.65), 0 0 95px rgba(255, 117, 140, 0.35);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #stars-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 10px #ffd1dc; }
+    }
+
+    .shooting-star {
+      position: fixed;
+      width: 130px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 218, 233, 0.95));
+      border-radius: 999px;
+      transform: rotate(-35deg);
+      pointer-events: none;
+      z-index: 1;
+      animation: shoot 2.2s ease-out forwards;
+    }
+
+    @keyframes shoot {
+      0% { transform: translate(0, 0) rotate(-35deg); opacity: 1; }
+      100% { transform: translate(-480px, 340px) rotate(-35deg); opacity: 0; }
+    }
+
+    /* Falling love rain (top -> bottom) */
+    .rain-item {
+      position: fixed;
+      top: -65px;
+      pointer-events: none;
+      z-index: 8;
+      white-space: nowrap;
+      font-family: 'Great Vibes', cursive;
+      letter-spacing: 0.8px;
+      text-shadow: 0 0 16px rgba(255, 107, 149, 0.92), 0 0 32px rgba(255, 192, 203, 0.65);
+      animation: rainFall linear forwards;
+    }
+
+    @keyframes rainFall {
+      0% { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0; }
+      10% { opacity: 0.98; }
+      90% { opacity: 0.92; }
+      100% { transform: translateY(115vh) translateX(28px) rotate(4deg); opacity: 0; }
+    }
+
+    .float-item {
+      position: fixed;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: 1;
+      white-space: nowrap;
+      animation: floatUp linear forwards;
+    }
+
+    .float-text {
+      font-family: 'Great Vibes', cursive;
+      letter-spacing: 0.8px;
+      text-shadow: 0 0 14px rgba(255, 117, 140, 0.85), 0 0 28px rgba(255, 182, 193, 0.55);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      12% { opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-115vh) scale(1.16); opacity: 0; }
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 6;
+      font-size: 20px;
+      animation: burst 0.95s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45); opacity: 0; }
+    }
+
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #33114a 0%, #07060f 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .welcome-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.6rem;
+      background: linear-gradient(45deg, #fff0f5, #ffb6c1, #ff7eb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 25px rgba(255, 117, 140, 0.75));
+      margin-bottom: 10px;
+      animation: glowPulse 2.5s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { filter: drop-shadow(0 0 15px rgba(255, 154, 158, 0.6)); }
+      to { filter: drop-shadow(0 0 38px rgba(255, 105, 180, 0.98)); }
+    }
+
+    #welcome-screen p {
+      font-size: 1.08rem;
+      color: #f3d6e4;
+      margin-bottom: 32px;
+      letter-spacing: 0.8px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff6b95 0%, #ff8fb1 50%, #c084fc 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 15px 44px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 107, 149, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 14px 36px rgba(255, 107, 149, 0.75);
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 192, 203, 0.35);
+      border-radius: 34px;
+      padding: 48px 36px 34px;
+      max-width: 610px;
+      width: 100%;
+      margin-top: 24px;
+      touch-action: pan-y;
+      cursor: grab;
+      box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.62),
+        0 0 48px rgba(255, 117, 140, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      animation: cardBreath 4.2s ease-in-out infinite;
+    }
+
+    .card:active {
+      cursor: grabbing;
+    }
+
+    @keyframes cardBreath {
+      0%, 100% { box-shadow: 0 25px 65px rgba(0, 0, 0, 0.62), 0 0 38px rgba(255, 117, 140, 0.14); }
+      50% { box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 62px rgba(255, 143, 177, 0.28); }
+    }
+
+    .hero-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.3rem;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #fff5f8, #ffc2d4, #ffe5ec);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 117, 140, 0.8));
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      color: #ebd0e3;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.9), transparent);
+      margin: 0 auto 24px;
+    }
+
+    .shayari-box {
+      min-height: 162px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      line-height: 1.88;
+      color: #fff6f9;
+      margin-bottom: 26px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: #ffb6c1;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .swipe-track {
+      position: relative;
+      height: 54px;
+      max-width: 340px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 192, 203, 0.35);
+      display: flex;
+      align-items: center;
+      padding: 5px;
+      overflow: hidden;
+    }
+
+    .swipe-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      letter-spacing: 1.4px;
+      color: rgba(255, 232, 240, 0.82);
+      pointer-events: none;
+    }
+
+    .swipe-thumb {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6b95, #c084fc);
+      box-shadow: 0 0 18px rgba(255, 107, 149, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: ew-resize;
+      transition: transform 0.25s ease;
+    }
+
+    .final-vow {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 192, 203, 0.25);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(255, 232, 242, 0.92);
+      text-shadow: 0 0 14px rgba(255, 117, 140, 0.35);
+    }
+
+    .story-section {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      width: 100%;
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .story-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: #ffe3ec;
+      text-shadow: 0 0 22px rgba(255, 117, 140, 0.7);
+    }
+
+    .story-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 192, 203, 0.26);
+      border-radius: 24px;
+      padding: 24px 26px;
+      text-align: left;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .story-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #ffc2d4;
+      margin-bottom: 8px;
+    }
+
+    .story-card p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: rgba(255, 244, 248, 0.94);
+    }
+
+    .story-closing {
+      margin-top: 10px;
+      padding: 22px 24px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 192, 203, 0.35);
+      background: rgba(255, 107, 149, 0.12);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #fff2f6;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 24px 26px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 192, 203, 0.34);
+      text-align: left;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    .note-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #ffd6e5;
+      margin-bottom: 6px;
+    }
+
+    .note-hint {
+      font-size: 0.86rem;
+      color: rgba(255, 232, 242, 0.78);
+      margin-bottom: 14px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 192, 203, 0.32);
+      background: rgba(9, 6, 20, 0.62);
+      color: #fff6f9;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      padding: 14px 16px;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: #ff8fb1;
+      box-shadow: 0 0 0 3px rgba(255, 107, 149, 0.22);
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .note-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b95, #c084fc);
+    }
+
+    .note-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .note-status {
+      font-size: 0.85rem;
+      color: #ffc2d4;
+      margin-left: auto;
+    }
+
+    .hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @media (max-width: 480px) {
+      .moon { width: 65px; height: 65px; }
+      .welcome-name { font-size: 4.1rem; }
+      .hero-name { font-size: 4rem; }
+      .card { padding: 38px 22px 30px; }
+      .shayari-box { font-size: 1.12rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="moon"></div>
+  <div id="stars-container"></div>
+
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <div id="welcome-screen" onclick="startSurprise()">
+    <div class="welcome-name">Sumo ❤️</div>
+    <p>Sirf tumhare liye ek chhota sa surprise...</p>
+    <button class="btn" type="button" onclick="event.stopPropagation(); startSurprise();">Tap to Open ✨</button>
+  </div>
+
+  <div class="card" id="love-card">
+    <div class="hero-name" onclick="triggerLoveRain30s()" title="Tap for 30s love rain">Sumo</div>
+    <div class="subtitle">Mera Chaand, Mere Taare, Meri Duniya</div>
+    <div class="divider"></div>
+
+    <div class="shayari-box" id="shayari-box">
+      <span id="shayari-text"></span><span class="caret"></span>
+    </div>
+
+    <div class="swipe-track" id="swipe-track">
+      <div class="swipe-thumb" id="swipe-thumb">➔</div>
+      <div class="swipe-label">Slide karke next shayari dekho</div>
+    </div>
+
+    <div class="final-vow" id="final-vow">
+      “Hamara rishta sirf pal bhar ka nahi, har vishwas aur har waade ka hai — Sumo, hamesha saath.”
+    </div>
+  </div>
+
+  <section class="story-section" id="relationship-story">
+    <div class="story-heading">Hamara Rishta, Sumo</div>
+
+    <div class="story-card">
+      <h3>1. Beinteha Vishwas</h3>
+      <p>
+        Hamara rishta sirf achhe dinon ka nahi hai; yeh us bharose par tika hai jahan shaq ki koi jagah nahi. Jab duniya badalti dikhe, tab bhi mujhe tumhari niyat aur tumhare saath par poora yaqeen rehta hai.
+      </p>
+    </div>
+
+    <div class="story-card">
+      <h3>2. Khamoshi Mein Bhi Samajh</h3>
+      <p>
+        Har baar lambi baaton ki zaroorat nahi hoti, Sumo. Tumhari ek chhoti si chuppi ya thaki hui awaaz bhi main samajh leta hoon — kyunki mera dil tumhare dil ki taal pe chalta hai.
+      </p>
+    </div>
+
+    <div class="story-card">
+      <h3>3. Har Mausam Ka Saath</h3>
+      <p>
+        Chahe zindagi mein dhoop ho ya baarish, aasaan waqt ho ya imtihaan — main haath chhodne walon mein se nahi hoon. Main tumhare saath khada rehne aur har kadam par izzat dene ka vaada karta hoon.
+      </p>
+    </div>
+
+    <div class="story-card">
+      <h3>4. Hamesha Ka Kal</h3>
+      <p>
+        Mujhe jaldi nahi, bas sachchai chahiye. Aane wale har saal mein main tumhe aur zyada samajhna, aur zyada sambhalna aur har din yeh mehsoos karana chahta hoon ki tum meri zindagi ka sabse keemti hissa ho.
+      </p>
+    </div>
+
+    <div class="story-closing">
+      “Waqt guzar jaaye, par hamara vishwas kabhi kam na ho — Sumo, tum mera aaj bhi ho aur mera hamesha bhi.”
+    </div>
+
+    <div class="note-box" id="sumo-note-box">
+      <h3>Sumo Ke Dil Ki Baat</h3>
+      <p class="note-hint">Jo bhi tumhare mann mein ho, yahan likh do — yahin save ho jayega.</p>
+      <textarea
+        class="note-textarea"
+        id="sumo-note-input"
+        placeholder="Apna message ya dil ki baat yahan likho..."
+      ></textarea>
+      <div class="note-actions">
+        <button class="note-btn" type="button" onclick="saveSumoNote()">Save Karo</button>
+        <button class="note-btn secondary" type="button" onclick="copySumoNote()">Copy</button>
+        <button class="note-btn secondary" type="button" onclick="downloadSumoNote()">Download .txt</button>
+        <span class="note-status" id="note-status"></span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Optional direct audio link (warna isi folder ka "song.mp3" chalega)
+    const SONG_URL = "";
+
+    const coreQuotes = [
+      "Is taaron bhare aasmaan se bhi zyada khoobsurat ho tum, Sumo,\nJab se zindagi mein aayi ho, har andheri raat roshan lagti hai.",
+      "Hawaon se keh do ki zara aahista chalein,\nMeri jaan Sumo ki hansi mein mera saara sukoon basta hai.",
+      "Laakhon taare hain is raat ke aasmaan mein,\nPar meri nazrein sirf tumhari muskurahat pe rukti hain, Sumo.",
+      "Chaand ko bhi shayad jalan hoti hogi tumse,\nKyunki mere liye toh sabse pyaara noor sirf tum mein hai, Sumo.",
+      "Tum paas ho toh har lamha tyohar lagta hai,\nSumo, tumhara naam sunte hi dil beqarar lagta hai.",
+      "Waqt kitna bhi badal jaaye, mausam kitne bhi aayein,\nMera har pal aur meri har dua sirf tumhare naam rahegi.",
+      "Tumhari awaaz mere din ka sabse khoobsurat hissa hai, Sumo,\nEk baar baat ho jaaye toh saari thakaan door ho jaati hai.",
+      "Aaj phir chaand ko dekh kar yaad aayi tumhari,\nWoh aasmaan mein chamakta hai aur tum mere dil mein.",
+      "Kisi ne pucha ki mohabbat kya hoti hai,\nMaine muskura kar bas tumhara naam le liya, Sumo.",
+      "Duniya ki bheed mein sabse pyaari jagah woh hai,\nJahan sirf tumhara haath mere haath mein ho.",
+      "Meri kismat pe mujhe tab se naaz hone laga hai,\nJab se tumhara naam meri duaon se jud gaya hai, Sumo.",
+      "Teri aankhon mein ek ajeeb si roshni hai,\nJo har bhatke hue khwaab ko raasta dikha deti hai.",
+      "Teri ek chhoti si muskaan kaafi hai,\nMere pure din ko haseen banane ke liye, Sumo.",
+      "Zindagi ke safar mein chahe kitne bhi mod aayein,\nMujhe har kadam pe bas tumhara saath chahiye.",
+      "Neend mein bhi ab sirf tumhare hi khwaab aate hain,\nLagta hai mera dil bhi ab sirf tumhara hi ho gaya hai.",
+      "Door reh kar bhi tum mere sabse kareeb ho,\nHar dhadkan ke saath bas tumhari hi yaad aati hai, Sumo.",
+      "Phoolon se zyada narmi hai teri baaton mein,\nTeri yaad mein hi guzar jaati hai meri raaton mein.",
+      "Pyaar lafzon ka mohtaaj nahi hota, Sumo,\nMeri khamoshi bhi sirf tumhara hi naam pukaarti hai.",
+      "Har tootte taare se maine bas ek hi dua maangi hai,\nHar janam mein sirf tumhara hi saath mile.",
+      "Is duniya mein sab kuch badal sakta hai,\nPar mere dil mein tumhari jagah kabhi nahi badlegi, Sumo.",
+      "Rishte shor se nahi, vishwas se jeete jaate hain,\nSumo, mera har kal aur har vishwas sirf tumhare saath hai.",
+      "Jahan bharosa ho wahan dooriyan haar jaati hain,\nHamara yeh saath har mausam mein aur gehra ho jaata hai."
+    ];
+
+    const firstLines = [
+      "Jab bhi main is khule aasmaan ko dekhta hoon, Sumo,",
+      "Teri har ek baat mere dil ko chhoo jaati hai,",
+      "Raat ke is sannate mein jab chaand nikalta hai,",
+      "Teri saadgi ka koi muqabla nahi is duniya mein,",
+      "Har subah meri aankhein tujhe hi yaad karke khulti hain,",
+      "Chahe jitni bhi dooriyaan kyun na hon darmiyaan,",
+      "Teri ek jhalak mil jaaye toh din ban jaata hai,",
+      "Main lafzon mein kaise bayan karoon apni mohabbat,",
+      "Waqt tham sa jaata hai jab tu saamne hoti hai,",
+      "Khuda ne badi fursat se banaya hoga tujhe, Sumo,",
+      "Mere har khwaab ki manzil sirf tu hi hai,",
+      "Dil ki har dhadkan mein tera hi naam goonjta hai,",
+      "Tujhe dekh kar har gham bhool jaata hoon main,",
+      "Hawaon mein bhi teri khushboo mehsoos hoti hai,",
+      "Meri zindagi ki sabse khoobsurat kahani hai tu,",
+      "Har dua mein sirf tera hi zikr hota hai,",
+      "Teri aankhon ki chamak taaron se bhi gehri hai,",
+      "Mera har pal ab tere naam se hi jud chuka hai,",
+      "Tere bina har jagah adhoori si lagti hai,",
+      "Aasmaan ke har taare se zyada chamakti hai tu,"
+    ];
+
+    const secondLines = [
+      "Bas itna jaan lo ki mera dil sirf tumhare liye dhadakta hai.",
+      "Tum mere liye sabse bada sukoon aur sabse pyaari dua ho.",
+      "Har janam mein main sirf tumhara hi haath thaamna chahta hoon.",
+      "Tumhari muskurahat hi meri sabse badi taqat hai, Sumo.",
+      "Meri duniya ki saari khushiyan tumhare ek smile mein basi hain.",
+      "Tum ho toh zindagi ek khoobsurat gaana lagti hai.",
+      "Mera har aaj aur mera har kal sirf tumhara hai.",
+      "Tumse zyada khoobsurat ehsaas is duniya mein koi nahi.",
+      "Dil karta hai bas yoon hi zindagi bhar tumhe dekhta rahoon.",
+      "Har mushkil aasaan lagti hai jab tum saath hoti ho.",
+      "Tum meri zindagi ka woh hissa ho jise main kabhi khona nahi chahta.",
+      "Chaand bhi sharma jaata hai jab tum muskurati ho, Sumo.",
+      "Tumhare bina adhoori hai meri har shaam aur har subah.",
+      "Pyaar ka asli matlab maine sirf tumse milne ke baad jaana.",
+      "Meri har khushi ki wajah bas tumhara saath hai.",
+      "Aakhiri saans tak sirf tumse hi mohabbat karta rahunga.",
+      "Tum meri sabse pyaari aadat aur sabse haseen khwaab ho.",
+      "Har bheed mein meri nazrein sirf tumhe hi dhoondhti hain.",
+      "Dil ki har dhadkan sirf 'Sumo' ka hi naam leti hai.",
+      "Is puri duniya mein sabse pyaara tohfa ho tum mere liye.",
+      "Khamoshi mein bhi tumhari baatein sunai deti hain mujhe.",
+      "Tumhara saath ho toh har andhera roshni mein badal jaata hai.",
+      "Meri har dua qabool ho gayi jis din tum zindagi mein aayi.",
+      "Kuch rishte dil se bante hain, bilkul tumhare aur mere jaise.",
+      "Tum meri zindagi ki sabse haseen haqeeqat ho, Sumo."
+    ];
+
+    const quotes = [...coreQuotes];
+    for (let i = 0; i < firstLines.length; i++) {
+      for (let j = 0; j < secondLines.length; j++) {
+        quotes.push(`${firstLines[i]}\n${secondLines[j]}`);
+      }
+    }
+
+    let currentIndex = 0;
+    let musicStarted = false;
+    let typingTimer = null;
+    let fallbackTimer = null;
+    let rainInterval = null;
+    let rainStopTimer = null;
+
+    const shayariText = document.getElementById("shayari-text");
+    const card = document.getElementById("love-card");
+    const track = document.getElementById("swipe-track");
+    const thumb = document.getElementById("swipe-thumb");
+
+    function typeQuote(text) {
+      clearInterval(typingTimer);
+      shayariText.innerHTML = "";
+      let idx = 0;
+      typingTimer = setInterval(() => {
+        const ch = text[idx];
+        shayariText.innerHTML += ch === "\n" ? "<br>" : ch;
+        idx++;
+        if (idx >= text.length) clearInterval(typingTimer);
+      }, 24);
+    }
+
+    function spawnBurst(x, y) {
+      const icons = ["❤️", "💖", "✨", "💕"];
+      for (let i = 0; i < 8; i++) {
+        const h = document.createElement("div");
+        h.className = "burst-heart";
+        h.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 8;
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.setProperty("--dx", Math.cos(angle) * 75 + "px");
+        h.style.setProperty("--dy", Math.sin(angle) * 75 + "px");
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+      }
+    }
+
+    function nextShayari(direction = 1) {
+      card.style.opacity = "0.25";
+      card.style.transform = `translateX(${direction * -48}px)`;
+      const rect = card.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % quotes.length;
+        typeQuote(quotes[currentIndex]);
+        card.style.transition = "none";
+        card.style.transform = `translateX(${direction * 48}px)`;
+        requestAnimationFrame(() => {
+          card.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease";
+          card.style.opacity = "1";
+          card.style.transform = "translateX(0)";
+        });
+      }, 220);
+    }
+
+    // 30-second falling "I Love You / I Love Sumo / Sumo Meri Jaan" on tap
+    function triggerLoveRain30s() {
+      clearInterval(rainInterval);
+      clearTimeout(rainStopTimer);
+
+      const phrases = ["I Love You", "I Love Sumo", "Sumo Meri Jaan"];
+      const colors = ["#ffd1dc", "#ffe4ec", "#f5d0fe", "#fff5f8"];
+
+      const spawnDrop = () => {
+        const drop = document.createElement("div");
+        drop.className = "rain-item";
+        drop.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+        drop.style.color = colors[Math.floor(Math.random() * colors.length)];
+        drop.style.fontSize = (Math.random() * 16 + 26) + "px";
+        drop.style.left = (Math.random() * 82 + 4) + "vw";
+        const fallDuration = Math.random() * 2.4 + 3.6;
+        drop.style.animationDuration = fallDuration + "s";
+        document.body.appendChild(drop);
+        setTimeout(() => drop.remove(), (fallDuration + 0.4) * 1000);
+      };
+
+      for (let i = 0; i < 6; i++) spawnDrop();
+      rainInterval = setInterval(spawnDrop, 260);
+
+      rainStopTimer = setTimeout(() => {
+        clearInterval(rainInterval);
+        rainInterval = null;
+      }, 30000);
+    }
+
+    let draggingThumb = false;
+    let thumbStartX = 0;
+    let thumbOffset = 0;
+
+    function onThumbDown(e) {
+      draggingThumb = true;
+      thumbStartX = (e.touches ? e.touches[0].clientX : e.clientX) - thumbOffset;
+      thumb.style.transition = "none";
+    }
+
+    function onThumbMove(e) {
+      if (!draggingThumb) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const maxOffset = track.clientWidth - thumb.clientWidth - 10;
+      thumbOffset = Math.max(0, Math.min(clientX - thumbStartX, maxOffset));
+      thumb.style.transform = `translateX(${thumbOffset}px)`;
+    }
+
+    function onThumbUp() {
+      if (!draggingThumb) return;
+      draggingThumb = false;
+      const maxOffset = track.clientWidth - thumb.clientWidth - 10;
+      thumb.style.transition = "transform 0.28s ease";
+      if (thumbOffset >= maxOffset * 0.65) {
+        nextShayari(1);
+      }
+      thumbOffset = 0;
+      thumb.style.transform = "translateX(0)";
+    }
+
+    thumb.addEventListener("mousedown", onThumbDown);
+    window.addEventListener("mousemove", onThumbMove);
+    window.addEventListener("mouseup", onThumbUp);
+    thumb.addEventListener("touchstart", onThumbDown, { passive: true });
+    window.addEventListener("touchmove", onThumbMove, { passive: true });
+    window.addEventListener("touchend", onThumbUp);
+
+    let cardStartX = 0;
+    card.addEventListener("pointerdown", (e) => {
+      if (e.target === thumb) return;
+      cardStartX = e.clientX;
+    });
+    card.addEventListener("pointerup", (e) => {
+      if (e.target === thumb) return;
+      const diff = e.clientX - cardStartX;
+      if (Math.abs(diff) > 65) {
+        nextShayari(diff < 0 ? 1 : -1);
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextShayari(1);
+      if (e.key === "ArrowLeft") nextShayari(-1);
+    });
+
+    function createStars() {
+      const container = document.getElementById("stars-container");
+      for (let i = 0; i < 145; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        const size = Math.random() * 2.5 + 1;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDuration = Math.random() * 2 + 1.5 + "s";
+        star.style.animationDelay = Math.random() * 2 + "s";
+        container.appendChild(star);
+      }
+    }
+
+    function createShootingStars() {
+      setInterval(() => {
+        const s = document.createElement("div");
+        s.classList.add("shooting-star");
+        s.style.top = Math.random() * 45 + "vh";
+        s.style.left = (Math.random() * 50 + 50) + "vw";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 2300);
+      }, 4000);
+    }
+
+    function createFloatingElements() {
+      const texts = [
+        "Sumo ❤️", "I Love You", "Sumo Meri Jaan",
+        "Hamesha Tumhara", "Chandni Raat", "Dil Se Sumo"
+      ];
+      const icons = ["❤️", "✨", "💖", "💫", "💕"];
+      const colors = ["#ffd1dc", "#ffe4ec", "#f5d0fe", "#ffffff"];
+
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.classList.add("float-item");
+
+        if (Math.random() < 0.58) {
+          el.classList.add("float-text");
+          el.textContent = texts[Math.floor(Math.random() * texts.length)];
+          el.style.color = colors[Math.floor(Math.random() * colors.length)];
+          el.style.fontSize = (Math.random() * 14 + 22) + "px";
+        } else {
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.fontSize = (Math.random() * 12 + 15) + "px";
+        }
+
+        el.style.left = (Math.random() * 88 + 4) + "vw";
+        const duration = Math.random() * 4 + 7;
+        el.style.animationDuration = duration + "s";
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), (duration + 0.5) * 1000);
+      }, 520);
+    }
+
+    function playFallbackMelody() {
+      if (fallbackTimer) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      const ctx = new AudioCtx();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 349.23, 440.00, 392.00];
+      let step = 0;
+
+      function playNote() {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.7);
+        step++;
+      }
+
+      playNote();
+      fallbackTimer = setInterval(playNote, 1150);
+    }
+
+    async function startMusic() {
+      const audio = document.getElementById("bg-audio");
+      audio.volume = 1;
+
+      const sources = [];
+      if (SONG_URL.trim()) sources.push(SONG_URL.trim());
+      sources.push("song.mp3");
+
+      for (const src of sources) {
+        try {
+          audio.src = src;
+          audio.load();
+          await audio.play();
+          return;
+        } catch (_) {}
+      }
+
+      playFallbackMelody();
+    }
+
+    function startSurprise() {
+      document.getElementById("welcome-screen").classList.add("hidden");
+      if (!musicStarted) {
+        musicStarted = true;
+        startMusic();
+        createFloatingElements();
+        createShootingStars();
+        typeQuote(quotes[currentIndex]);
+      }
+      triggerLoveRain30s();
+    }
+
+    const SUMO_NOTE_KEY = "sumo_love_note_v1";
+    const noteInput = document.getElementById("sumo-note-input");
+    const noteStatus = document.getElementById("note-status");
+
+    function loadSumoNote() {
+      const saved = localStorage.getItem(SUMO_NOTE_KEY);
+      if (saved) {
+        noteInput.value = saved;
+        noteStatus.textContent = "Saved";
+      }
+    }
+
+    function saveSumoNote() {
+      const text = noteInput.value.trim();
+      localStorage.setItem(SUMO_NOTE_KEY, noteInput.value);
+      noteStatus.textContent = text ? "Save ho gaya ❤️" : "Khali hai";
+    }
+
+    async function copySumoNote() {
+      if (!noteInput.value.trim()) {
+        noteStatus.textContent = "Pehle kuch likh lo";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(noteInput.value);
+        noteStatus.textContent = "Copy ho gaya";
+      } catch (_) {
+        noteInput.select();
+        document.execCommand("copy");
+        noteStatus.textContent = "Copy ho gaya";
+      }
+    }
+
+    function downloadSumoNote() {
+      const content = noteInput.value.trim() || "Sumo ka note khali tha.";
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sumo-ke-dil-ki-baat.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      noteStatus.textContent = "Download ho gaya";
+    }
+
+    createStars();
+    typeQuote(quotes[currentIndex]);
+    loadSumoNote();
+  </script>
+
+</body>
+</html>
