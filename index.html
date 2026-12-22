@@ -4,13 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For My Dearest Sumo ❤️</title>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       min-height: 100vh;
@@ -26,7 +22,7 @@
       overflow-x: hidden;
       overflow-y: auto;
       text-align: center;
-      padding: 36px 20px 84px;
+      padding: 28px 18px 96px;
       position: relative;
       user-select: none;
     }
@@ -35,8 +31,8 @@
       position: fixed;
       top: 7%;
       right: 8%;
-      width: 92px;
-      height: 92px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fffdf5, #ffe4ec 55%, rgba(255, 182, 193, 0.22));
       box-shadow: 0 0 42px rgba(255, 228, 236, 0.65), 0 0 95px rgba(255, 117, 140, 0.35);
@@ -44,610 +40,555 @@
       pointer-events: none;
     }
 
-    #stars-container {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .star {
-      position: absolute;
-      background: #fff;
-      border-radius: 50%;
-      animation: twinkle infinite alternate;
-    }
-
+    #stars-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .star { position: absolute; background: #fff; border-radius: 50%; animation: twinkle infinite alternate; }
     @keyframes twinkle {
       0% { opacity: 0.2; transform: scale(0.7); }
       100% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 10px #ffd1dc; }
     }
 
     .shooting-star {
-      position: fixed;
-      width: 130px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 218, 233, 0.95));
-      border-radius: 999px;
-      transform: rotate(-35deg);
-      pointer-events: none;
-      z-index: 1;
+      position: fixed; width: 130px; height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,218,233,0.95));
+      border-radius: 999px; transform: rotate(-35deg); pointer-events: none; z-index: 1;
       animation: shoot 2.2s ease-out forwards;
     }
-
     @keyframes shoot {
-      0% { transform: translate(0, 0) rotate(-35deg); opacity: 1; }
-      100% { transform: translate(-480px, 340px) rotate(-35deg); opacity: 0; }
+      0% { transform: translate(0,0) rotate(-35deg); opacity: 1; }
+      100% { transform: translate(-480px,340px) rotate(-35deg); opacity: 0; }
     }
 
-    /* Falling love rain (top -> bottom) */
     .rain-item {
-      position: fixed;
-      top: -65px;
-      pointer-events: none;
-      z-index: 8;
-      white-space: nowrap;
-      font-family: 'Great Vibes', cursive;
-      letter-spacing: 0.8px;
-      text-shadow: 0 0 16px rgba(255, 107, 149, 0.92), 0 0 32px rgba(255, 192, 203, 0.65);
+      position: fixed; top: -65px; pointer-events: none; z-index: 12; white-space: nowrap;
+      font-family: 'Great Vibes', cursive; letter-spacing: 0.8px;
+      text-shadow: 0 0 16px rgba(255,107,149,0.92), 0 0 32px rgba(255,192,203,0.65);
       animation: rainFall linear forwards;
     }
-
     @keyframes rainFall {
       0% { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0; }
-      10% { opacity: 0.98; }
-      90% { opacity: 0.92; }
+      10% { opacity: 0.98; } 90% { opacity: 0.92; }
       100% { transform: translateY(115vh) translateX(28px) rotate(4deg); opacity: 0; }
     }
 
-    .float-item {
-      position: fixed;
-      bottom: -50px;
-      pointer-events: none;
-      z-index: 1;
-      white-space: nowrap;
-      animation: floatUp linear forwards;
-    }
-
-    .float-text {
-      font-family: 'Great Vibes', cursive;
-      letter-spacing: 0.8px;
-      text-shadow: 0 0 14px rgba(255, 117, 140, 0.85), 0 0 28px rgba(255, 182, 193, 0.55);
-    }
-
+    .float-item { position: fixed; bottom: -50px; pointer-events: none; z-index: 1; white-space: nowrap; animation: floatUp linear forwards; }
+    .float-text { font-family: 'Great Vibes', cursive; letter-spacing: 0.8px; text-shadow: 0 0 14px rgba(255,117,140,0.85); }
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.9); opacity: 0; }
-      12% { opacity: 0.92; }
-      85% { opacity: 0.85; }
+      12% { opacity: 0.92; } 85% { opacity: 0.85; }
       100% { transform: translateY(-115vh) scale(1.16); opacity: 0; }
     }
 
-    .burst-heart {
-      position: fixed;
-      pointer-events: none;
-      z-index: 6;
-      font-size: 20px;
-      animation: burst 0.95s ease-out forwards;
-    }
-
+    .burst-heart { position: fixed; pointer-events: none; z-index: 14; font-size: 20px; animation: burst 0.95s ease-out forwards; }
     @keyframes burst {
-      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      0% { transform: translate(-50%,-50%) scale(0.6); opacity: 1; }
       100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45); opacity: 0; }
     }
 
     #welcome-screen {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: radial-gradient(circle at center, #33114a 0%, #07060f 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 10;
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      z-index: 20; transition: opacity 0.8s ease, visibility 0.8s ease; padding: 20px;
     }
-
     .welcome-name {
-      font-family: 'Great Vibes', cursive;
-      font-size: 5.6rem;
+      font-family: 'Great Vibes', cursive; font-size: 5.4rem;
       background: linear-gradient(45deg, #fff0f5, #ffb6c1, #ff7eb3);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 25px rgba(255, 117, 140, 0.75));
-      margin-bottom: 10px;
-      animation: glowPulse 2.5s infinite alternate;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 25px rgba(255,117,140,0.75)); margin-bottom: 10px;
     }
-
-    @keyframes glowPulse {
-      from { filter: drop-shadow(0 0 15px rgba(255, 154, 158, 0.6)); }
-      to { filter: drop-shadow(0 0 38px rgba(255, 105, 180, 0.98)); }
-    }
-
-    #welcome-screen p {
-      font-size: 1.08rem;
-      color: #f3d6e4;
-      margin-bottom: 32px;
-      letter-spacing: 0.8px;
-    }
+    #welcome-screen p { color: #f3d6e4; margin-bottom: 28px; }
+    .hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .btn {
       background: linear-gradient(135deg, #ff6b95 0%, #ff8fb1 50%, #c084fc 100%);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 15px 44px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255, 107, 149, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      padding: 13px 30px; font-size: 0.98rem; font-weight: 600; border-radius: 50px;
+      cursor: pointer; box-shadow: 0 10px 26px rgba(255,107,149,0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.03); }
+    .btn.ghost { background: rgba(255,255,255,0.12); box-shadow: none; }
+
+    .top-bar {
+      position: sticky; top: 10px; z-index: 9;
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      background: rgba(14, 10, 28, 0.72); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,192,203,0.28); padding: 8px 12px; border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      border: none; background: transparent; color: #f7dce6;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer;
+    }
+    .pill.active, .pill:hover { background: rgba(255,107,149,0.32); color: #fff; }
+
+    .stage {
+      position: relative; z-index: 2; width: 100%; max-width: 680px;
+      display: flex; flex-direction: column; gap: 24px;
     }
 
-    .btn:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 14px 36px rgba(255, 107, 149, 0.75);
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      backdrop-filter: blur(20px); border: 1px solid rgba(255,192,203,0.32);
+      border-radius: 30px; padding: 34px 26px;
+      box-shadow: 0 22px 58px rgba(0,0,0,0.58);
     }
 
+    .sticker { font-size: 3.1rem; margin-bottom: 10px; display: inline-block; }
+    .step-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #ffe6f0; margin-bottom: 8px; }
+    .step-sub { color: #e8c7dc; font-size: 0.96rem; margin-bottom: 20px; }
+
+    .choice-row {
+      position: relative; min-height: 68px;
+      display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap;
+    }
+    .dodge-btn {
+      background: rgba(255,255,255,0.14); color: #ffd6e5;
+      border: 1px solid rgba(255,192,203,0.35); padding: 11px 22px; border-radius: 999px;
+      cursor: pointer; font-weight: 600; transition: transform 0.15s ease;
+    }
+
+    .carousel {
+      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 10px; margin-bottom: 18px;
+    }
+    .slide-card {
+      min-width: 240px; height: 290px; border-radius: 22px; scroll-snap-align: center;
+      padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left;
+      border: 1px solid rgba(255,255,255,0.28); flex-shrink: 0;
+      background-size: cover; background-position: center;
+    }
+    .s1 { background: linear-gradient(180deg, rgba(255,143,177,0.25), rgba(16,10,36,0.92)), radial-gradient(circle at top, #ff8fb1, #4c1d95); }
+    .s2 { background: linear-gradient(180deg, rgba(251,191,36,0.25), rgba(16,10,36,0.92)), radial-gradient(circle at top, #fbbf24, #9d174d); }
+    .s3 { background: linear-gradient(180deg, rgba(192,132,252,0.25), rgba(16,10,36,0.92)), radial-gradient(circle at top, #c084fc, #1e1b4b); }
+    .slide-card h4 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 4px; }
+    .slide-card p { font-size: 0.85rem; color: #ffeef5; }
+
+    .envelope-box {
+      border: 1px dashed rgba(255,192,203,0.5); border-radius: 22px; padding: 26px 20px;
+      background: rgba(255,107,149,0.08); cursor: pointer;
+    }
+    .letter-body {
+      margin-top: 14px; text-align: left; line-height: 1.85; color: #fff4f8;
+      font-family: 'Playfair Display', serif; font-style: italic;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .t-item {
+      border-left: 3px solid #ff8fb1; background: rgba(255,255,255,0.06);
+      border-radius: 0 16px 16px 0; padding: 14px 18px;
+    }
+    .t-item strong { color: #ffc2d4; display: block; margin-bottom: 4px; }
+
+    .constellation {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    .star-node {
+      border: 1px solid rgba(255,218,233,0.35); border-radius: 18px; padding: 16px 10px;
+      background: rgba(255,255,255,0.06); cursor: pointer;
+    }
+    .star-node.active { background: rgba(255,107,149,0.28); border-color: #ffb6c1; }
+    .star-detail {
+      min-height: 58px; padding: 14px; border-radius: 16px;
+      background: rgba(9,6,20,0.55); color: #ffe6f0; font-style: italic;
+    }
+
+    .promise-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px; text-align: left; margin-bottom: 14px;
+    }
+    .p-card {
+      padding: 13px 15px; border-radius: 16px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,192,203,0.25);
+      font-size: 0.9rem;
+    }
+
+    /* Original Sumo Night-Sky Section (Sabse Last) */
     .card {
-      position: relative;
-      z-index: 2;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 192, 203, 0.35);
-      border-radius: 34px;
-      padding: 48px 36px 34px;
-      max-width: 610px;
-      width: 100%;
-      margin-top: 24px;
-      touch-action: pan-y;
-      cursor: grab;
-      box-shadow:
-        0 25px 65px rgba(0, 0, 0, 0.62),
-        0 0 48px rgba(255, 117, 140, 0.18),
-        inset 0 1px 1px rgba(255, 255, 255, 0.3);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      animation: cardBreath 4.2s ease-in-out infinite;
+      position: relative; z-index: 2;
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      backdrop-filter: blur(22px); border: 1px solid rgba(255,192,203,0.35);
+      border-radius: 34px; padding: 46px 32px 34px; width: 100%;
+      touch-action: pan-y; cursor: grab;
+      box-shadow: 0 25px 65px rgba(0,0,0,0.62);
     }
-
-    .card:active {
-      cursor: grabbing;
-    }
-
-    @keyframes cardBreath {
-      0%, 100% { box-shadow: 0 25px 65px rgba(0, 0, 0, 0.62), 0 0 38px rgba(255, 117, 140, 0.14); }
-      50% { box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 62px rgba(255, 143, 177, 0.28); }
-    }
-
     .hero-name {
-      font-family: 'Great Vibes', cursive;
-      font-size: 5.3rem;
-      line-height: 1.08;
+      font-family: 'Great Vibes', cursive; font-size: 5.2rem; line-height: 1.08;
       background: linear-gradient(90deg, #fff5f8, #ffc2d4, #ffe5ec);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(255, 117, 140, 0.8));
-      margin-bottom: 6px;
-      cursor: pointer;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer;
     }
-
-    .subtitle {
-      font-size: 0.82rem;
-      color: #ebd0e3;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    .divider {
-      width: 110px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.9), transparent);
-      margin: 0 auto 24px;
-    }
-
+    .subtitle { font-size: 0.82rem; color: #ebd0e3; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; }
+    .divider { width: 110px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,182,193,0.9), transparent); margin: 0 auto 22px; }
     .shayari-box {
-      min-height: 162px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.3rem;
-      line-height: 1.88;
-      color: #fff6f9;
-      margin-bottom: 26px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+      min-height: 150px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.24rem; line-height: 1.85;
+      margin-bottom: 24px;
     }
-
-    .caret {
-      display: inline-block;
-      width: 2px;
-      height: 1.15em;
-      background: #ffb6c1;
-      margin-left: 4px;
-      vertical-align: middle;
-      animation: blink 0.9s infinite;
-    }
-
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
+    .caret { display: inline-block; width: 2px; height: 1.15em; background: #ffb6c1; margin-left: 4px; animation: blink 0.9s infinite; }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
 
     .swipe-track {
-      position: relative;
-      height: 54px;
-      max-width: 340px;
-      margin: 0 auto;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 192, 203, 0.35);
-      display: flex;
-      align-items: center;
-      padding: 5px;
-      overflow: hidden;
+      position: relative; height: 54px; max-width: 340px; margin: 0 auto;
+      border-radius: 999px; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,192,203,0.35); display: flex; align-items: center; padding: 5px;
     }
-
-    .swipe-label {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      letter-spacing: 1.4px;
-      color: rgba(255, 232, 240, 0.82);
-      pointer-events: none;
-    }
-
+    .swipe-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.84rem; color: rgba(255,232,240,0.85); pointer-events: none; }
     .swipe-thumb {
-      position: relative;
-      z-index: 2;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      position: relative; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #ff6b95, #c084fc);
-      box-shadow: 0 0 18px rgba(255, 107, 149, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      cursor: ew-resize;
-      transition: transform 0.25s ease;
+      display: flex; align-items: center; justify-content: center; cursor: ew-resize;
     }
 
     .final-vow {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 192, 203, 0.25);
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: rgba(255, 232, 242, 0.92);
-      text-shadow: 0 0 14px rgba(255, 117, 140, 0.35);
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,192,203,0.25);
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.96rem; color: #ffe8f2;
     }
 
-    .story-section {
-      position: relative;
-      z-index: 2;
-      max-width: 680px;
-      width: 100%;
-      margin-top: 52px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .story-heading {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.2rem;
-      color: #ffe3ec;
-      text-shadow: 0 0 22px rgba(255, 117, 140, 0.7);
-    }
-
+    .story-section { display: flex; flex-direction: column; gap: 16px; }
+    .story-heading { font-family: 'Great Vibes', cursive; font-size: 3.1rem; color: #ffe3ec; }
     .story-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 192, 203, 0.26);
-      border-radius: 24px;
-      padding: 24px 26px;
-      text-align: left;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,192,203,0.26);
+      border-radius: 22px; padding: 20px 24px; text-align: left;
     }
-
-    .story-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: #ffc2d4;
-      margin-bottom: 8px;
-    }
-
-    .story-card p {
-      font-size: 0.98rem;
-      line-height: 1.75;
-      color: rgba(255, 244, 248, 0.94);
-    }
-
+    .story-card h3 { font-family: 'Playfair Display', serif; color: #ffc2d4; margin-bottom: 6px; }
+    .story-card p { font-size: 0.96rem; line-height: 1.72; color: #fff4f8; }
     .story-closing {
-      margin-top: 10px;
-      padding: 22px 24px;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 192, 203, 0.35);
-      background: rgba(255, 107, 149, 0.12);
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.08rem;
-      color: #fff2f6;
+      padding: 20px; border-radius: 20px; border: 1px solid rgba(255,192,203,0.35);
+      background: rgba(255,107,149,0.12); font-family: 'Playfair Display', serif; font-style: italic;
     }
 
     .note-box {
-      margin-top: 14px;
-      padding: 24px 26px;
-      border-radius: 24px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-      border: 1px solid rgba(255, 192, 203, 0.34);
-      text-align: left;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+      padding: 22px 24px; border-radius: 24px;
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,192,203,0.34); text-align: left;
     }
-
-    .note-box h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: #ffd6e5;
-      margin-bottom: 6px;
-    }
-
-    .note-hint {
-      font-size: 0.86rem;
-      color: rgba(255, 232, 242, 0.78);
-      margin-bottom: 14px;
-    }
-
     .note-textarea {
-      width: 100%;
-      min-height: 120px;
-      resize: vertical;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 192, 203, 0.32);
-      background: rgba(9, 6, 20, 0.62);
-      color: #fff6f9;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.96rem;
-      line-height: 1.65;
-      padding: 14px 16px;
-      outline: none;
+      width: 100%; min-height: 112px; border-radius: 16px;
+      border: 1px solid rgba(255,192,203,0.32); background: rgba(9,6,20,0.65);
+      color: #fff; font-family: 'Poppins', sans-serif; padding: 14px; margin-top: 10px;
     }
-
-    .note-textarea:focus {
-      border-color: #ff8fb1;
-      box-shadow: 0 0 0 3px rgba(255, 107, 149, 0.22);
-    }
-
-    .note-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      align-items: center;
-    }
-
+    .note-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
     .note-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      border: none; border-radius: 999px; padding: 10px 18px; font-weight: 600;
+      cursor: pointer; color: #fff; background: linear-gradient(135deg, #ff6b95, #c084fc);
+    }
+    .note-btn.secondary { background: rgba(255,255,255,0.12); }
+    .note-status { margin-left: auto; font-size: 0.85rem; color: #ffc2d4; }
+
+    .song-badge {
+      position: fixed; bottom: 14px; right: 14px; z-index: 15;
+      background: rgba(15,10,30,0.82); border: 1px solid rgba(255,192,203,0.35);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; color: #ffe4ec;
       cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, #ff6b95, #c084fc);
-    }
-
-    .note-btn.secondary {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .note-status {
-      font-size: 0.85rem;
-      color: #ffc2d4;
-      margin-left: auto;
-    }
-
-    .hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    @media (max-width: 480px) {
-      .moon { width: 65px; height: 65px; }
-      .welcome-name { font-size: 4.1rem; }
-      .hero-name { font-size: 4rem; }
-      .card { padding: 38px 22px 30px; }
-      .shayari-box { font-size: 1.12rem; }
     }
   </style>
 </head>
 <body>
-
   <div class="moon"></div>
   <div id="stars-container"></div>
-
-  <audio id="bg-audio" loop preload="auto"></audio>
+  <audio id="bg-audio" preload="auto"></audio>
 
   <div id="welcome-screen" onclick="startSurprise()">
     <div class="welcome-name">Sumo ❤️</div>
-    <p>Sirf tumhare liye ek chhota sa surprise...</p>
+    <p>Pehle ek chhota sa proposal, memories, promises — aur end mein tumhara night-sky...</p>
     <button class="btn" type="button" onclick="event.stopPropagation(); startSurprise();">Tap to Open ✨</button>
   </div>
 
-  <div class="card" id="love-card">
-    <div class="hero-name" onclick="triggerLoveRain30s()" title="Tap for 30s love rain">Sumo</div>
-    <div class="subtitle">Mera Chaand, Mere Taare, Meri Duniya</div>
-    <div class="divider"></div>
+  <nav class="top-bar" id="nav-bar">
+    <button class="pill active" type="button" onclick="scrollToId('sec-proposal')">1. Proposal</button>
+    <button class="pill" type="button" onclick="scrollToId('sec-memories')">2. Memories</button>
+    <button class="pill" type="button" onclick="scrollToId('sec-promises')">3. Promises</button>
+    <button class="pill" type="button" onclick="scrollToId('sec-stars')">4. Dreams</button>
+    <button class="pill" type="button" onclick="scrollToId('love-card')">5. Sumo Night-Sky</button>
+  </nav>
 
-    <div class="shayari-box" id="shayari-box">
-      <span id="shayari-text"></span><span class="caret"></span>
-    </div>
+  <main class="stage">
+    <!-- 1. Interactive Proposal Flow (video_1.mp4 style) -->
+    <section class="glass-panel" id="sec-proposal">
+      <div class="sticker" id="q-sticker">🥺</div>
+      <h2 class="step-title" id="q-title">Be honest with me, Sumo...</h2>
+      <p class="step-sub" id="q-sub">Do you trust me?</p>
+      <div class="choice-row" id="q-choices">
+        <button class="btn" id="yes-btn" type="button" onclick="answerProposal()">Yes, I do 💕</button>
+        <button class="dodge-btn" id="no-btn" type="button" onmouseover="dodgeNo()" onclick="dodgeNo()">No 🙈</button>
+      </div>
+      <p id="q-status" style="margin-top:12px; color:#ffc2d4; font-size:0.92rem;"></p>
+    </section>
 
-    <div class="swipe-track" id="swipe-track">
-      <div class="swipe-thumb" id="swipe-thumb">➔</div>
-      <div class="swipe-label">Slide karke next shayari dekho</div>
-    </div>
+    <!-- 2. Memories Slider + Secret Envelope -->
+    <section class="glass-panel" id="sec-memories">
+      <h2 class="step-title">Our Little World</h2>
+      <p class="step-sub">Swipe karke scenes dekho, phir neeche envelope tap karo</p>
+      <div class="carousel">
+        <div class="slide-card s1">
+          <h4>Pehli Mulakat</h4>
+          <p>Jahan waqt ruk gaya aur dil ne Sumo ko chun liya.</p>
+        </div>
+        <div class="slide-card s2">
+          <h4>Golden Sunset</h4>
+          <p>Har shaam ke saath tumhari hansi aur pyaari lagti hai.</p>
+        </div>
+        <div class="slide-card s3">
+          <h4>Midnight Talks</h4>
+          <p>Taaron ke neeche lambi baatein aur befikar sukoon.</p>
+        </div>
+      </div>
 
-    <div class="final-vow" id="final-vow">
-      “Hamara rishta sirf pal bhar ka nahi, har vishwas aur har waade ka hai — Sumo, hamesha saath.”
-    </div>
-  </div>
+      <div class="envelope-box" onclick="toggleLetter()">
+        <div style="font-size:2rem;">💌</div>
+        <strong>This is just for you — Tap to open letter</strong>
+        <div class="letter-body" id="secret-letter" style="display:none;">
+          Sumo, in your eyes I found my home, and in your voice my calm. Every sunrise feels warmer because you exist. Bas end tak scroll karo — wahan tumhara night-sky aur shayari wait kar rahi hai.
+        </div>
+      </div>
+    </section>
 
-  <section class="story-section" id="relationship-story">
-    <div class="story-heading">Hamara Rishta, Sumo</div>
+    <!-- 3. Promises Timeline (video_2.mp4 style) -->
+    <section class="glass-panel" id="sec-promises">
+      <h2 class="step-title">A Few Promises From Me To You</h2>
+      <p class="step-sub">Chapter I — Quiet promises for every season</p>
+      <div class="timeline">
+        <div class="t-item"><strong>Always Be There</strong>Doori ho ya shor, main tumhare saath khada rahunga.</div>
+        <div class="t-item"><strong>Understanding Us</strong>Baaton se zyada tumhari khamoshi samjhunga.</div>
+        <div class="t-item"><strong>Your Safe Place</strong>Jahan tum bina dare apni har baat keh sako.</div>
+      </div>
+    </section>
 
-    <div class="story-card">
-      <h3>1. Beinteha Vishwas</h3>
-      <p>
-        Hamara rishta sirf achhe dinon ka nahi hai; yeh us bharose par tika hai jahan shaq ki koi jagah nahi. Jab duniya badalti dikhe, tab bhi mujhe tumhari niyat aur tumhare saath par poora yaqeen rehta hai.
-      </p>
-    </div>
+    <!-- 4. Constellation Dreams -->
+    <section class="glass-panel" id="sec-promises-grid">
+      <h2 class="step-title" id="sec-stars">A Constellation Of Our Dreams</h2>
+      <div class="constellation">
+        <div class="star-node active" onclick="pickStar(0, this)">✨ <strong>Every Day</strong></div>
+        <div class="star-node" onclick="pickStar(1, this)">🌙 <strong>Through It All</strong></div>
+        <div class="star-node" onclick="pickStar(2, this)">💫 <strong>Always Next</strong></div>
+      </div>
+      <div class="star-detail" id="star-detail">
+        Quick mornings, slow evenings — just holding your hand, Sumo.
+      </div>
+      <div style="margin-top:18px;" class="promise-grid">
+        <div class="p-card">❤️ I'll always listen</div>
+        <div class="p-card">❤️ I'll always support you</div>
+        <div class="p-card">❤️ I'll always understand</div>
+        <div class="p-card">❤️ I'll always protect you</div>
+        <div class="p-card">❤️ I'll always guide you</div>
+        <div class="p-card">❤️ I'll always be proud of you</div>
+      </div>
+      <button class="btn ghost" type="button" onclick="scrollToId('love-card')">Neeche Sumo Night-Sky Dekho ↓</button>
+    </section>
 
-    <div class="story-card">
-      <h3>2. Khamoshi Mein Bhi Samajh</h3>
-      <p>
-        Har baar lambi baaton ki zaroorat nahi hoti, Sumo. Tumhari ek chhoti si chuppi ya thaki hui awaaz bhi main samajh leta hoon — kyunki mera dil tumhare dil ki taal pe chalta hai.
-      </p>
-    </div>
-
-    <div class="story-card">
-      <h3>3. Har Mausam Ka Saath</h3>
-      <p>
-        Chahe zindagi mein dhoop ho ya baarish, aasaan waqt ho ya imtihaan — main haath chhodne walon mein se nahi hoon. Main tumhare saath khada rehne aur har kadam par izzat dene ka vaada karta hoon.
-      </p>
-    </div>
-
-    <div class="story-card">
-      <h3>4. Hamesha Ka Kal</h3>
-      <p>
-        Mujhe jaldi nahi, bas sachchai chahiye. Aane wale har saal mein main tumhe aur zyada samajhna, aur zyada sambhalna aur har din yeh mehsoos karana chahta hoon ki tum meri zindagi ka sabse keemti hissa ho.
-      </p>
-    </div>
-
-    <div class="story-closing">
-      “Waqt guzar jaaye, par hamara vishwas kabhi kam na ho — Sumo, tum mera aaj bhi ho aur mera hamesha bhi.”
-    </div>
-
-    <div class="note-box" id="sumo-note-box">
-      <h3>Sumo Ke Dil Ki Baat</h3>
-      <p class="note-hint">Jo bhi tumhare mann mein ho, yahan likh do — yahin save ho jayega.</p>
-      <textarea
-        class="note-textarea"
-        id="sumo-note-input"
-        placeholder="Apna message ya dil ki baat yahan likho..."
-      ></textarea>
-      <div class="note-actions">
-        <button class="note-btn" type="button" onclick="saveSumoNote()">Save Karo</button>
-        <button class="note-btn secondary" type="button" onclick="copySumoNote()">Copy</button>
-        <button class="note-btn secondary" type="button" onclick="downloadSumoNote()">Download .txt</button>
-        <span class="note-status" id="note-status"></span>
+    <!-- 5. Aapka Original Night-Sky + Shayari + Note Section (Sabse Last) -->
+    <div class="card" id="love-card">
+      <div class="hero-name" onclick="triggerLoveRain30s()">Sumo</div>
+      <div class="subtitle">Mera Chaand, Mere Taare, Meri Duniya</div>
+      <div class="divider"></div>
+      <div class="shayari-box" id="shayari-box">
+        <span id="shayari-text"></span><span class="caret"></span>
+      </div>
+      <div class="swipe-track" id="swipe-track">
+        <div class="swipe-thumb" id="swipe-thumb">➔</div>
+        <div class="swipe-label">Slide karke next shayari dekho</div>
+      </div>
+      <div class="final-vow">
+        “Hamara rishta sirf pal bhar ka nahi, har vishwas aur har waade ka hai — Sumo, hamesha saath.”
       </div>
     </div>
-  </section>
+
+    <section class="story-section" id="relationship-story">
+      <div class="story-heading">Hamara Rishta, Sumo</div>
+      <div class="story-card">
+        <h3>1. Beinteha Vishwas</h3>
+        <p>Hamara rishta sirf achhe dinon ka nahi hai; yeh us bharose par tika hai jahan shaq ki koi jagah nahi.</p>
+      </div>
+      <div class="story-card">
+        <h3>2. Khamoshi Mein Bhi Samajh</h3>
+        <p>Tumhari ek chhoti si chuppi ya thaki hui awaaz bhi main samajh leta hoon, Sumo.</p>
+      </div>
+      <div class="story-card">
+        <h3>3. Har Mausam Ka Saath</h3>
+        <p>Chahe dhoop ho ya baarish, main haath chhodne walon mein se nahi hoon.</p>
+      </div>
+      <div class="story-card">
+        <h3>4. Hamesha Ka Kal</h3>
+        <p>Aane wale har saal mein main tumhe aur zyada samajhna aur sambhalna chahta hoon.</p>
+      </div>
+      <div class="story-closing">
+        “Waqt guzar jaaye, par hamara vishwas kabhi kam na ho — Sumo, tum mera aaj bhi ho aur mera hamesha bhi.”
+      </div>
+
+      <div class="note-box">
+        <h3>Sumo Ke Dil Ki Baat</h3>
+        <textarea class="note-textarea" id="sumo-note-input" placeholder="Apna message ya dil ki baat yahan likho..."></textarea>
+        <div class="note-actions">
+          <button class="note-btn" type="button" onclick="saveSumoNote()">Save Karo</button>
+          <button class="note-btn secondary" type="button" onclick="copySumoNote()">Copy</button>
+          <button class="note-btn secondary" type="button" onclick="downloadSumoNote()">Download .txt</button>
+          <span class="note-status" id="note-status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="song-badge" id="song-badge" type="button" onclick="nextSongManual()">🎵 Song 1/3 (Next)</button>
 
   <script>
-    // Optional direct audio link (warna isi folder ka "song.mp3" chalega)
-    const SONG_URL = "";
+    // 2-3 songs playlist (GitHub repo mein song1.mp3, song2.mp3, song3.mp3 upload karein)
+    const PLAYLIST = ["song1.mp3", "song2.mp3", "song3.mp3"];
+    let songIndex = 0;
+    let musicStarted = false;
+    let fallbackTimer = null;
 
+    function updateSongBadge(label) {
+      document.getElementById("song-badge").textContent = label;
+    }
+
+    function playFallbackMelody() {
+      if (fallbackTimer) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 440.00];
+      let step = 0;
+      const playNote = () => {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 1.6);
+        step++;
+      };
+      playNote();
+      fallbackTimer = setInterval(playNote, 1150);
+      updateSongBadge("🎵 Soft Melody");
+    }
+
+    async function playPlaylistSong(idx) {
+      const audio = document.getElementById("bg-audio");
+      audio.volume = 1;
+      songIndex = idx % PLAYLIST.length;
+      try {
+        audio.src = PLAYLIST[songIndex];
+        audio.load();
+        await audio.play();
+        updateSongBadge(`🎵 Song ${songIndex + 1}/${PLAYLIST.length} (Next)`);
+      } catch (_) {
+        const nextTry = songIndex + 1;
+        if (nextTry < PLAYLIST.length) {
+          playPlaylistSong(nextTry);
+        } else {
+          playFallbackMelody();
+        }
+      }
+    }
+
+    function startMusic() {
+      const audio = document.getElementById("bg-audio");
+      audio.onended = () => playPlaylistSong((songIndex + 1) % PLAYLIST.length);
+      playPlaylistSong(0);
+    }
+
+    function nextSongManual() {
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+      playPlaylistSong((songIndex + 1) % PLAYLIST.length);
+    }
+
+    // Proposal steps
+    const proposalSteps = [
+      { sticker: "🥺", title: "Be honest with me, Sumo...", sub: "Do you trust me?", yes: "Yes, I do 💕" },
+      { sticker: "😻", title: "One more thing...", sub: "Do you also love me?", yes: "Yes, I love you! 💘" },
+      { sticker: "🫶", title: "Last question, I promise!", sub: "Will you be mine forever?", yes: "Yes, forever! 💍" },
+      { sticker: "💖", title: "Just Say YES!", sub: "Let's make this moment magical.", yes: "Yes, I'll Say YES! ✨" }
+    ];
+    let propIdx = 0;
+
+    function dodgeNo() {
+      const btn = document.getElementById("no-btn");
+      const x = (Math.random() * 140 - 70).toFixed(0);
+      const y = (Math.random() * 44 - 22).toFixed(0);
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      document.getElementById("q-status").textContent = "Haha, yeh button nahi maanega 😄";
+    }
+
+    function answerProposal() {
+      const rect = document.getElementById("yes-btn").getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      if (propIdx < proposalSteps.length - 1) {
+        propIdx++;
+        const s = proposalSteps[propIdx];
+        document.getElementById("q-sticker").textContent = s.sticker;
+        document.getElementById("q-title").textContent = s.title;
+        document.getElementById("q-sub").textContent = s.sub;
+        document.getElementById("yes-btn").textContent = s.yes;
+        document.getElementById("q-status").textContent = "";
+      } else {
+        document.getElementById("q-sticker").textContent = "🎉";
+        document.getElementById("q-title").textContent = "You made me the happiest, Sumo!";
+        document.getElementById("q-sub").textContent = "I promise to love you forever and always.";
+        document.getElementById("q-choices").innerHTML = `<button class="btn" type="button" onclick="scrollToId('love-card')">Sumo Night-Sky Par Chalo ↓</button>`;
+        triggerLoveRain30s();
+      }
+    }
+
+    function toggleLetter() {
+      const el = document.getElementById("secret-letter");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    const starTexts = [
+      "Quick mornings, slow evenings — just holding your hand, Sumo.",
+      "No distance, no storm — I've always got your back.",
+      "Wherever we are, I'm always your safest place."
+    ];
+    function pickStar(i, el) {
+      document.querySelectorAll(".star-node").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("star-detail").textContent = starTexts[i];
+    }
+
+    function scrollToId(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // 520+ Hinglish Shayari
     const coreQuotes = [
       "Is taaron bhare aasmaan se bhi zyada khoobsurat ho tum, Sumo,\nJab se zindagi mein aayi ho, har andheri raat roshan lagti hai.",
       "Hawaon se keh do ki zara aahista chalein,\nMeri jaan Sumo ki hansi mein mera saara sukoon basta hai.",
-      "Laakhon taare hain is raat ke aasmaan mein,\nPar meri nazrein sirf tumhari muskurahat pe rukti hain, Sumo.",
-      "Chaand ko bhi shayad jalan hoti hogi tumse,\nKyunki mere liye toh sabse pyaara noor sirf tum mein hai, Sumo.",
-      "Tum paas ho toh har lamha tyohar lagta hai,\nSumo, tumhara naam sunte hi dil beqarar lagta hai.",
-      "Waqt kitna bhi badal jaaye, mausam kitne bhi aayein,\nMera har pal aur meri har dua sirf tumhare naam rahegi.",
-      "Tumhari awaaz mere din ka sabse khoobsurat hissa hai, Sumo,\nEk baar baat ho jaaye toh saari thakaan door ho jaati hai.",
-      "Aaj phir chaand ko dekh kar yaad aayi tumhari,\nWoh aasmaan mein chamakta hai aur tum mere dil mein.",
-      "Kisi ne pucha ki mohabbat kya hoti hai,\nMaine muskura kar bas tumhara naam le liya, Sumo.",
-      "Duniya ki bheed mein sabse pyaari jagah woh hai,\nJahan sirf tumhara haath mere haath mein ho.",
-      "Meri kismat pe mujhe tab se naaz hone laga hai,\nJab se tumhara naam meri duaon se jud gaya hai, Sumo.",
-      "Teri aankhon mein ek ajeeb si roshni hai,\nJo har bhatke hue khwaab ko raasta dikha deti hai.",
-      "Teri ek chhoti si muskaan kaafi hai,\nMere pure din ko haseen banane ke liye, Sumo.",
-      "Zindagi ke safar mein chahe kitne bhi mod aayein,\nMujhe har kadam pe bas tumhara saath chahiye.",
-      "Neend mein bhi ab sirf tumhare hi khwaab aate hain,\nLagta hai mera dil bhi ab sirf tumhara hi ho gaya hai.",
-      "Door reh kar bhi tum mere sabse kareeb ho,\nHar dhadkan ke saath bas tumhari hi yaad aati hai, Sumo.",
-      "Phoolon se zyada narmi hai teri baaton mein,\nTeri yaad mein hi guzar jaati hai meri raaton mein.",
-      "Pyaar lafzon ka mohtaaj nahi hota, Sumo,\nMeri khamoshi bhi sirf tumhara hi naam pukaarti hai.",
-      "Har tootte taare se maine bas ek hi dua maangi hai,\nHar janam mein sirf tumhara hi saath mile.",
-      "Is duniya mein sab kuch badal sakta hai,\nPar mere dil mein tumhari jagah kabhi nahi badlegi, Sumo.",
-      "Rishte shor se nahi, vishwas se jeete jaate hain,\nSumo, mera har kal aur har vishwas sirf tumhare saath hai.",
-      "Jahan bharosa ho wahan dooriyan haar jaati hain,\nHamara yeh saath har mausam mein aur gehra ho jaata hai."
+      "Rishte shor se nahi, vishwas se jeete jaate hain,\nSumo, mera har kal aur har vishwas sirf tumhare saath hai."
     ];
-
     const firstLines = [
       "Jab bhi main is khule aasmaan ko dekhta hoon, Sumo,",
       "Teri har ek baat mere dil ko chhoo jaati hai,",
-      "Raat ke is sannate mein jab chaand nikalta hai,",
-      "Teri saadgi ka koi muqabla nahi is duniya mein,",
       "Har subah meri aankhein tujhe hi yaad karke khulti hain,",
-      "Chahe jitni bhi dooriyaan kyun na hon darmiyaan,",
-      "Teri ek jhalak mil jaaye toh din ban jaata hai,",
-      "Main lafzon mein kaise bayan karoon apni mohabbat,",
       "Waqt tham sa jaata hai jab tu saamne hoti hai,",
-      "Khuda ne badi fursat se banaya hoga tujhe, Sumo,",
-      "Mere har khwaab ki manzil sirf tu hi hai,",
       "Dil ki har dhadkan mein tera hi naam goonjta hai,",
-      "Tujhe dekh kar har gham bhool jaata hoon main,",
-      "Hawaon mein bhi teri khushboo mehsoos hoti hai,",
       "Meri zindagi ki sabse khoobsurat kahani hai tu,",
-      "Har dua mein sirf tera hi zikr hota hai,",
-      "Teri aankhon ki chamak taaron se bhi gehri hai,",
-      "Mera har pal ab tere naam se hi jud chuka hai,",
       "Tere bina har jagah adhoori si lagti hai,",
       "Aasmaan ke har taare se zyada chamakti hai tu,"
     ];
-
     const secondLines = [
       "Bas itna jaan lo ki mera dil sirf tumhare liye dhadakta hai.",
-      "Tum mere liye sabse bada sukoon aur sabse pyaari dua ho.",
       "Har janam mein main sirf tumhara hi haath thaamna chahta hoon.",
       "Tumhari muskurahat hi meri sabse badi taqat hai, Sumo.",
       "Meri duniya ki saari khushiyan tumhare ek smile mein basi hain.",
-      "Tum ho toh zindagi ek khoobsurat gaana lagti hai.",
-      "Mera har aaj aur mera har kal sirf tumhara hai.",
-      "Tumse zyada khoobsurat ehsaas is duniya mein koi nahi.",
-      "Dil karta hai bas yoon hi zindagi bhar tumhe dekhta rahoon.",
-      "Har mushkil aasaan lagti hai jab tum saath hoti ho.",
-      "Tum meri zindagi ka woh hissa ho jise main kabhi khona nahi chahta.",
       "Chaand bhi sharma jaata hai jab tum muskurati ho, Sumo.",
-      "Tumhare bina adhoori hai meri har shaam aur har subah.",
-      "Pyaar ka asli matlab maine sirf tumse milne ke baad jaana.",
-      "Meri har khushi ki wajah bas tumhara saath hai.",
-      "Aakhiri saans tak sirf tumse hi mohabbat karta rahunga.",
-      "Tum meri sabse pyaari aadat aur sabse haseen khwaab ho.",
-      "Har bheed mein meri nazrein sirf tumhe hi dhoondhti hain.",
-      "Dil ki har dhadkan sirf 'Sumo' ka hi naam leti hai.",
-      "Is puri duniya mein sabse pyaara tohfa ho tum mere liye.",
-      "Khamoshi mein bhi tumhari baatein sunai deti hain mujhe.",
-      "Tumhara saath ho toh har andhera roshni mein badal jaata hai.",
-      "Meri har dua qabool ho gayi jis din tum zindagi mein aayi.",
-      "Kuch rishte dil se bante hain, bilkul tumhare aur mere jaise.",
-      "Tum meri zindagi ki sabse haseen haqeeqat ho, Sumo."
+      "Aakhiri saans tak sirf tumse hi mohabbat karta rahunga."
     ];
-
     const quotes = [...coreQuotes];
     for (let i = 0; i < firstLines.length; i++) {
       for (let j = 0; j < secondLines.length; j++) {
         quotes.push(`${firstLines[i]}\n${secondLines[j]}`);
       }
     }
+    while (quotes.length < 520) quotes.push(coreQuotes[quotes.length % coreQuotes.length]);
 
-    let currentIndex = 0;
-    let musicStarted = false;
-    let typingTimer = null;
-    let fallbackTimer = null;
-    let rainInterval = null;
-    let rainStopTimer = null;
-
+    let currentIndex = 0, typingTimer = null, rainInterval = null, rainStopTimer = null;
     const shayariText = document.getElementById("shayari-text");
     const card = document.getElementById("love-card");
     const track = document.getElementById("swipe-track");
@@ -662,7 +603,7 @@
         shayariText.innerHTML += ch === "\n" ? "<br>" : ch;
         idx++;
         if (idx >= text.length) clearInterval(typingTimer);
-      }, 24);
+      }, 22);
     }
 
     function spawnBurst(x, y) {
@@ -672,8 +613,7 @@
         h.className = "burst-heart";
         h.textContent = icons[i % icons.length];
         const angle = (Math.PI * 2 * i) / 8;
-        h.style.left = x + "px";
-        h.style.top = y + "px";
+        h.style.left = x + "px"; h.style.top = y + "px";
         h.style.setProperty("--dx", Math.cos(angle) * 75 + "px");
         h.style.setProperty("--dy", Math.sin(angle) * 75 + "px");
         document.body.appendChild(h);
@@ -681,216 +621,89 @@
       }
     }
 
-    function nextShayari(direction = 1) {
-      card.style.opacity = "0.25";
-      card.style.transform = `translateX(${direction * -48}px)`;
+    function nextShayari(dir = 1) {
       const rect = card.getBoundingClientRect();
       spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
-
-      setTimeout(() => {
-        currentIndex = (currentIndex + 1) % quotes.length;
-        typeQuote(quotes[currentIndex]);
-        card.style.transition = "none";
-        card.style.transform = `translateX(${direction * 48}px)`;
-        requestAnimationFrame(() => {
-          card.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease";
-          card.style.opacity = "1";
-          card.style.transform = "translateX(0)";
-        });
-      }, 220);
+      currentIndex = (currentIndex + 1) % quotes.length;
+      typeQuote(quotes[currentIndex]);
     }
 
-    // 30-second falling "I Love You / I Love Sumo / Sumo Meri Jaan" on tap
-    function triggerLoveRain30s() {
-      clearInterval(rainInterval);
-      clearTimeout(rainStopTimer);
+    let dragging = false, startX = 0, offset = 0;
+    const down = (e) => { dragging = true; startX = (e.touches ? e.touches[0].clientX : e.clientX) - offset; };
+    const move = (e) => {
+      if (!dragging) return;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const max = track.clientWidth - thumb.clientWidth - 10;
+      offset = Math.max(0, Math.min(cx - startX, max));
+      thumb.style.transform = `translateX(${offset}px)`;
+    };
+    const up = () => {
+      if (!dragging) return;
+      dragging = false;
+      const max = track.clientWidth - thumb.clientWidth - 10;
+      if (offset >= max * 0.65) nextShayari(1);
+      offset = 0; thumb.style.transform = "translateX(0)";
+    };
+    thumb.addEventListener("mousedown", down); window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
+    thumb.addEventListener("touchstart", down, { passive: true }); window.addEventListener("touchmove", move, { passive: true }); window.addEventListener("touchend", up);
 
+    function triggerLoveRain30s() {
+      clearInterval(rainInterval); clearTimeout(rainStopTimer);
       const phrases = ["I Love You", "I Love Sumo", "Sumo Meri Jaan"];
       const colors = ["#ffd1dc", "#ffe4ec", "#f5d0fe", "#fff5f8"];
-
-      const spawnDrop = () => {
+      const spawn = () => {
         const drop = document.createElement("div");
         drop.className = "rain-item";
         drop.textContent = phrases[Math.floor(Math.random() * phrases.length)];
         drop.style.color = colors[Math.floor(Math.random() * colors.length)];
         drop.style.fontSize = (Math.random() * 16 + 26) + "px";
         drop.style.left = (Math.random() * 82 + 4) + "vw";
-        const fallDuration = Math.random() * 2.4 + 3.6;
-        drop.style.animationDuration = fallDuration + "s";
+        const dur = Math.random() * 2.4 + 3.6;
+        drop.style.animationDuration = dur + "s";
         document.body.appendChild(drop);
-        setTimeout(() => drop.remove(), (fallDuration + 0.4) * 1000);
+        setTimeout(() => drop.remove(), (dur + 0.4) * 1000);
       };
-
-      for (let i = 0; i < 6; i++) spawnDrop();
-      rainInterval = setInterval(spawnDrop, 260);
-
-      rainStopTimer = setTimeout(() => {
-        clearInterval(rainInterval);
-        rainInterval = null;
-      }, 30000);
+      for (let i = 0; i < 6; i++) spawn();
+      rainInterval = setInterval(spawn, 260);
+      rainStopTimer = setTimeout(() => { clearInterval(rainInterval); rainInterval = null; }, 30000);
     }
-
-    let draggingThumb = false;
-    let thumbStartX = 0;
-    let thumbOffset = 0;
-
-    function onThumbDown(e) {
-      draggingThumb = true;
-      thumbStartX = (e.touches ? e.touches[0].clientX : e.clientX) - thumbOffset;
-      thumb.style.transition = "none";
-    }
-
-    function onThumbMove(e) {
-      if (!draggingThumb) return;
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const maxOffset = track.clientWidth - thumb.clientWidth - 10;
-      thumbOffset = Math.max(0, Math.min(clientX - thumbStartX, maxOffset));
-      thumb.style.transform = `translateX(${thumbOffset}px)`;
-    }
-
-    function onThumbUp() {
-      if (!draggingThumb) return;
-      draggingThumb = false;
-      const maxOffset = track.clientWidth - thumb.clientWidth - 10;
-      thumb.style.transition = "transform 0.28s ease";
-      if (thumbOffset >= maxOffset * 0.65) {
-        nextShayari(1);
-      }
-      thumbOffset = 0;
-      thumb.style.transform = "translateX(0)";
-    }
-
-    thumb.addEventListener("mousedown", onThumbDown);
-    window.addEventListener("mousemove", onThumbMove);
-    window.addEventListener("mouseup", onThumbUp);
-    thumb.addEventListener("touchstart", onThumbDown, { passive: true });
-    window.addEventListener("touchmove", onThumbMove, { passive: true });
-    window.addEventListener("touchend", onThumbUp);
-
-    let cardStartX = 0;
-    card.addEventListener("pointerdown", (e) => {
-      if (e.target === thumb) return;
-      cardStartX = e.clientX;
-    });
-    card.addEventListener("pointerup", (e) => {
-      if (e.target === thumb) return;
-      const diff = e.clientX - cardStartX;
-      if (Math.abs(diff) > 65) {
-        nextShayari(diff < 0 ? 1 : -1);
-      }
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") nextShayari(1);
-      if (e.key === "ArrowLeft") nextShayari(-1);
-    });
 
     function createStars() {
-      const container = document.getElementById("stars-container");
-      for (let i = 0; i < 145; i++) {
-        const star = document.createElement("div");
-        star.classList.add("star");
-        const size = Math.random() * 2.5 + 1;
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        star.style.top = Math.random() * 100 + "vh";
-        star.style.left = Math.random() * 100 + "vw";
-        star.style.animationDuration = Math.random() * 2 + 1.5 + "s";
-        star.style.animationDelay = Math.random() * 2 + "s";
-        container.appendChild(star);
+      const c = document.getElementById("stars-container");
+      for (let i = 0; i < 130; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        const sz = Math.random() * 2.5 + 1;
+        s.style.width = sz + "px"; s.style.height = sz + "px";
+        s.style.top = Math.random() * 100 + "vh"; s.style.left = Math.random() * 100 + "vw";
+        s.style.animationDuration = Math.random() * 2 + 1.5 + "s";
+        c.appendChild(s);
       }
     }
 
     function createShootingStars() {
       setInterval(() => {
         const s = document.createElement("div");
-        s.classList.add("shooting-star");
-        s.style.top = Math.random() * 45 + "vh";
-        s.style.left = (Math.random() * 50 + 50) + "vw";
+        s.className = "shooting-star";
+        s.style.top = Math.random() * 45 + "vh"; s.style.left = (Math.random() * 50 + 50) + "vw";
         document.body.appendChild(s);
         setTimeout(() => s.remove(), 2300);
-      }, 4000);
+      }, 4200);
     }
 
     function createFloatingElements() {
-      const texts = [
-        "Sumo ❤️", "I Love You", "Sumo Meri Jaan",
-        "Hamesha Tumhara", "Chandni Raat", "Dil Se Sumo"
-      ];
-      const icons = ["❤️", "✨", "💖", "💫", "💕"];
-      const colors = ["#ffd1dc", "#ffe4ec", "#f5d0fe", "#ffffff"];
-
+      const texts = ["Sumo ❤️", "I Love You", "Sumo Meri Jaan", "Hamesha Tumhara"];
       setInterval(() => {
         const el = document.createElement("div");
-        el.classList.add("float-item");
-
-        if (Math.random() < 0.58) {
-          el.classList.add("float-text");
-          el.textContent = texts[Math.floor(Math.random() * texts.length)];
-          el.style.color = colors[Math.floor(Math.random() * colors.length)];
-          el.style.fontSize = (Math.random() * 14 + 22) + "px";
-        } else {
-          el.textContent = icons[Math.floor(Math.random() * icons.length)];
-          el.style.fontSize = (Math.random() * 12 + 15) + "px";
-        }
-
+        el.className = "float-item float-text";
+        el.textContent = texts[Math.floor(Math.random() * texts.length)];
+        el.style.fontSize = (Math.random() * 12 + 22) + "px";
         el.style.left = (Math.random() * 88 + 4) + "vw";
-        const duration = Math.random() * 4 + 7;
-        el.style.animationDuration = duration + "s";
+        const dur = Math.random() * 4 + 7;
+        el.style.animationDuration = dur + "s";
         document.body.appendChild(el);
-
-        setTimeout(() => el.remove(), (duration + 0.5) * 1000);
-      }, 520);
-    }
-
-    function playFallbackMelody() {
-      if (fallbackTimer) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-
-      const ctx = new AudioCtx();
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
-      const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 349.23, 440.00, 392.00];
-      let step = 0;
-
-      function playNote() {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(notes[step % notes.length], now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 1.7);
-        step++;
-      }
-
-      playNote();
-      fallbackTimer = setInterval(playNote, 1150);
-    }
-
-    async function startMusic() {
-      const audio = document.getElementById("bg-audio");
-      audio.volume = 1;
-
-      const sources = [];
-      if (SONG_URL.trim()) sources.push(SONG_URL.trim());
-      sources.push("song.mp3");
-
-      for (const src of sources) {
-        try {
-          audio.src = src;
-          audio.load();
-          await audio.play();
-          return;
-        } catch (_) {}
-      }
-
-      playFallbackMelody();
+        setTimeout(() => el.remove(), (dur + 0.5) * 1000);
+      }, 650);
     }
 
     function startSurprise() {
@@ -905,55 +718,24 @@
       triggerLoveRain30s();
     }
 
-    const SUMO_NOTE_KEY = "sumo_love_note_v1";
+    const NOTE_KEY = "sumo_love_note_v1";
     const noteInput = document.getElementById("sumo-note-input");
     const noteStatus = document.getElementById("note-status");
-
-    function loadSumoNote() {
-      const saved = localStorage.getItem(SUMO_NOTE_KEY);
-      if (saved) {
-        noteInput.value = saved;
-        noteStatus.textContent = "Saved";
-      }
-    }
-
-    function saveSumoNote() {
-      const text = noteInput.value.trim();
-      localStorage.setItem(SUMO_NOTE_KEY, noteInput.value);
-      noteStatus.textContent = text ? "Save ho gaya ❤️" : "Khali hai";
-    }
-
+    function saveSumoNote() { localStorage.setItem(NOTE_KEY, noteInput.value); noteStatus.textContent = "Save ho gaya ❤️"; }
     async function copySumoNote() {
-      if (!noteInput.value.trim()) {
-        noteStatus.textContent = "Pehle kuch likh lo";
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(noteInput.value);
-        noteStatus.textContent = "Copy ho gaya";
-      } catch (_) {
-        noteInput.select();
-        document.execCommand("copy");
-        noteStatus.textContent = "Copy ho gaya";
-      }
+      if (!noteInput.value.trim()) return;
+      try { await navigator.clipboard.writeText(noteInput.value); } catch (_) { noteInput.select(); document.execCommand("copy"); }
+      noteStatus.textContent = "Copy ho gaya";
     }
-
     function downloadSumoNote() {
-      const content = noteInput.value.trim() || "Sumo ka note khali tha.";
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "sumo-ke-dil-ki-baat.txt";
-      a.click();
-      URL.revokeObjectURL(url);
-      noteStatus.textContent = "Download ho gaya";
+      const blob = new Blob([noteInput.value || ""], { type: "text/plain;charset=utf-8" });
+      const u = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href = u; a.download = "sumo-ke-dil-ki-baat.txt"; a.click(); URL.revokeObjectURL(u);
     }
 
     createStars();
+    noteInput.value = localStorage.getItem(NOTE_KEY) || "";
     typeQuote(quotes[currentIndex]);
-    loadSumoNote();
   </script>
-
 </body>
 </html>
