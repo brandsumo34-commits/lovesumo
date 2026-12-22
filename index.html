@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>For My Dearest Sumo ❤️</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       background:
         radial-gradient(circle at 82% 14%, rgba(255, 182, 193, 0.2) 0%, transparent 36%),
         radial-gradient(circle at 18% 85%, rgba(168, 85, 247, 0.24) 0%, transparent 48%),
@@ -22,22 +22,16 @@
       overflow-x: hidden;
       overflow-y: auto;
       text-align: center;
-      padding: 28px 18px 96px;
+      padding: 16px 12px 92px;
       position: relative;
       user-select: none;
     }
 
     .moon {
-      position: fixed;
-      top: 7%;
-      right: 8%;
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
+      position: fixed; top: 5%; right: 5%; width: 64px; height: 64px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #fffdf5, #ffe4ec 55%, rgba(255, 182, 193, 0.22));
-      box-shadow: 0 0 42px rgba(255, 228, 236, 0.65), 0 0 95px rgba(255, 117, 140, 0.35);
-      z-index: 0;
-      pointer-events: none;
+      box-shadow: 0 0 36px rgba(255, 228, 236, 0.65), 0 0 80px rgba(255, 117, 140, 0.35);
+      z-index: 0; pointer-events: none;
     }
 
     #stars-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -48,238 +42,164 @@
     }
 
     .shooting-star {
-      position: fixed; width: 130px; height: 2px;
+      position: fixed; width: 110px; height: 2px;
       background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,218,233,0.95));
       border-radius: 999px; transform: rotate(-35deg); pointer-events: none; z-index: 1;
       animation: shoot 2.2s ease-out forwards;
     }
     @keyframes shoot {
       0% { transform: translate(0,0) rotate(-35deg); opacity: 1; }
-      100% { transform: translate(-480px,340px) rotate(-35deg); opacity: 0; }
-    }
-
-    .rain-item {
-      position: fixed; top: -65px; pointer-events: none; z-index: 12; white-space: nowrap;
-      font-family: 'Great Vibes', cursive; letter-spacing: 0.8px;
-      text-shadow: 0 0 16px rgba(255,107,149,0.92), 0 0 32px rgba(255,192,203,0.65);
-      animation: rainFall linear forwards;
-    }
-    @keyframes rainFall {
-      0% { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0; }
-      10% { opacity: 0.98; } 90% { opacity: 0.92; }
-      100% { transform: translateY(115vh) translateX(28px) rotate(4deg); opacity: 0; }
+      100% { transform: translate(-420px,300px) rotate(-35deg); opacity: 0; }
     }
 
     .float-item { position: fixed; bottom: -50px; pointer-events: none; z-index: 1; white-space: nowrap; animation: floatUp linear forwards; }
     .float-text { font-family: 'Great Vibes', cursive; letter-spacing: 0.8px; text-shadow: 0 0 14px rgba(255,117,140,0.85); }
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.9); opacity: 0; }
-      12% { opacity: 0.92; } 85% { opacity: 0.85; }
-      100% { transform: translateY(-115vh) scale(1.16); opacity: 0; }
+      12% { opacity: 0.9; } 85% { opacity: 0.82; }
+      100% { transform: translateY(-115vh) scale(1.12); opacity: 0; }
     }
 
-    .burst-heart { position: fixed; pointer-events: none; z-index: 14; font-size: 20px; animation: burst 0.95s ease-out forwards; }
+    .burst-heart { position: fixed; pointer-events: none; z-index: 14; font-size: 18px; animation: burst 0.9s ease-out forwards; }
     @keyframes burst {
       0% { transform: translate(-50%,-50%) scale(0.6); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45); opacity: 0; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.4); opacity: 0; }
     }
 
     #welcome-screen {
       position: fixed; inset: 0;
       background: radial-gradient(circle at center, #33114a 0%, #07060f 100%);
       display: flex; flex-direction: column; justify-content: center; align-items: center;
-      z-index: 20; transition: opacity 0.8s ease, visibility 0.8s ease; padding: 20px;
+      z-index: 20; transition: opacity 0.7s ease, visibility 0.7s ease; padding: 20px;
     }
     .welcome-name {
-      font-family: 'Great Vibes', cursive; font-size: 5.4rem;
+      font-family: 'Great Vibes', cursive; font-size: 4.5rem;
       background: linear-gradient(45deg, #fff0f5, #ffb6c1, #ff7eb3);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 25px rgba(255,117,140,0.75)); margin-bottom: 10px;
+      filter: drop-shadow(0 0 22px rgba(255,117,140,0.75)); margin-bottom: 8px;
     }
-    #welcome-screen p { color: #f3d6e4; margin-bottom: 28px; }
+    #welcome-screen p { color: #f3d6e4; font-size: 0.95rem; margin-bottom: 24px; max-width: 320px; }
     .hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .btn {
       background: linear-gradient(135deg, #ff6b95 0%, #ff8fb1 50%, #c084fc 100%);
       color: #fff; border: 1px solid rgba(255,255,255,0.35);
-      padding: 13px 30px; font-size: 0.98rem; font-weight: 600; border-radius: 50px;
-      cursor: pointer; box-shadow: 0 10px 26px rgba(255,107,149,0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 12px 24px; font-size: 0.95rem; font-weight: 600; border-radius: 50px;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(255,107,149,0.4);
+      transition: transform 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px) scale(1.03); }
+    .btn:active { transform: scale(0.97); }
     .btn.ghost { background: rgba(255,255,255,0.12); box-shadow: none; }
 
-    .top-bar {
-      position: sticky; top: 10px; z-index: 9;
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
-      background: rgba(14, 10, 28, 0.72); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,192,203,0.28); padding: 8px 12px; border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .pill {
-      border: none; background: transparent; color: #f7dce6;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer;
-    }
-    .pill.active, .pill:hover { background: rgba(255,107,149,0.32); color: #fff; }
-
+    /* Phone-first centered container */
     .stage {
-      position: relative; z-index: 2; width: 100%; max-width: 680px;
-      display: flex; flex-direction: column; gap: 24px;
+      position: relative; z-index: 2;
+      width: 100%; max-width: 430px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .progress-bar {
+      width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,192,203,0.3);
+      border-radius: 999px; padding: 8px 12px; font-size: 0.8rem; color: #ffe4ec;
     }
 
     .glass-panel {
       background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
-      backdrop-filter: blur(20px); border: 1px solid rgba(255,192,203,0.32);
-      border-radius: 30px; padding: 34px 26px;
-      box-shadow: 0 22px 58px rgba(0,0,0,0.58);
+      backdrop-filter: blur(18px); border: 1px solid rgba(255,192,203,0.32);
+      border-radius: 26px; padding: 26px 18px; box-shadow: 0 18px 46px rgba(0,0,0,0.55);
     }
 
-    .sticker { font-size: 3.1rem; margin-bottom: 10px; display: inline-block; }
-    .step-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #ffe6f0; margin-bottom: 8px; }
-    .step-sub { color: #e8c7dc; font-size: 0.96rem; margin-bottom: 20px; }
+    .sticker { font-size: 2.6rem; margin-bottom: 8px; }
+    .step-title { font-family: 'Playfair Display', serif; font-size: 1.52rem; color: #ffe6f0; margin-bottom: 6px; }
+    .step-sub { color: #e8c7dc; font-size: 0.9rem; margin-bottom: 16px; }
 
-    .choice-row {
-      position: relative; min-height: 68px;
-      display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap;
-    }
+    .choice-row { position: relative; min-height: 62px; display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
     .dodge-btn {
       background: rgba(255,255,255,0.14); color: #ffd6e5;
-      border: 1px solid rgba(255,192,203,0.35); padding: 11px 22px; border-radius: 999px;
-      cursor: pointer; font-weight: 600; transition: transform 0.15s ease;
+      border: 1px solid rgba(255,192,203,0.35); padding: 10px 18px; border-radius: 999px;
+      cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: transform 0.15s ease;
     }
 
+    /* 2D/3D Illustrated Memory Cards (No real photos) */
     .carousel {
       display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding-bottom: 10px; margin-bottom: 18px;
+      padding-bottom: 8px; margin-bottom: 16px; scrollbar-width: none;
     }
-    .slide-card {
-      min-width: 240px; height: 290px; border-radius: 22px; scroll-snap-align: center;
-      padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left;
-      border: 1px solid rgba(255,255,255,0.28); flex-shrink: 0;
-      background-size: cover; background-position: center;
-    }
-    .s1 { background: linear-gradient(180deg, rgba(255,143,177,0.25), rgba(16,10,36,0.92)), radial-gradient(circle at top, #ff8fb1, #4c1d95); }
-    .s2 { background: linear-gradient(180deg, rgba(251,191,36,0.25), rgba(16,10,36,0.92)), radial-gradient(circle at top, #fbbf24, #9d174d); }
-    .s3 { background: linear-gradient(180deg, rgba(192,132,252,0.25), rgba(16,10,36,0.92)), radial-gradient(circle at top, #c084fc, #1e1b4b); }
-    .slide-card h4 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 4px; }
-    .slide-card p { font-size: 0.85rem; color: #ffeef5; }
+    .carousel::-webkit-scrollbar { display: none; }
 
-    .envelope-box {
-      border: 1px dashed rgba(255,192,203,0.5); border-radius: 22px; padding: 26px 20px;
-      background: rgba(255,107,149,0.08); cursor: pointer;
+    .art-card {
+      min-width: 100%; border-radius: 22px; scroll-snap-align: center;
+      padding: 16px; text-align: left; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: linear-gradient(160deg, rgba(255,255,255,0.13), rgba(14,9,32,0.88));
     }
-    .letter-body {
-      margin-top: 14px; text-align: left; line-height: 1.85; color: #fff4f8;
-      font-family: 'Playfair Display', serif; font-style: italic;
+    .art-canvas {
+      width: 100%; height: 190px; border-radius: 16px; overflow: hidden;
+      margin-bottom: 12px; box-shadow: inset 0 0 24px rgba(0,0,0,0.35);
     }
+    .art-canvas svg { width: 100%; height: 100%; display: block; }
+    .art-card h4 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #ffe6f0; margin-bottom: 3px; }
+    .art-card p { font-size: 0.84rem; color: #f2d5e6; }
 
-    .timeline { display: flex; flex-direction: column; gap: 12px; text-align: left; }
-    .t-item {
-      border-left: 3px solid #ff8fb1; background: rgba(255,255,255,0.06);
-      border-radius: 0 16px 16px 0; padding: 14px 18px;
-    }
-    .t-item strong { color: #ffc2d4; display: block; margin-bottom: 4px; }
+    .envelope-box { border: 1px dashed rgba(255,192,203,0.5); border-radius: 20px; padding: 20px 16px; background: rgba(255,107,149,0.08); cursor: pointer; }
+    .letter-body { margin-top: 12px; text-align: left; line-height: 1.78; color: #fff4f8; font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.92rem; }
 
-    .constellation {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;
-    }
-    .star-node {
-      border: 1px solid rgba(255,218,233,0.35); border-radius: 18px; padding: 16px 10px;
-      background: rgba(255,255,255,0.06); cursor: pointer;
-    }
+    .timeline { display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 16px; }
+    .t-item { border-left: 3px solid #ff8fb1; background: rgba(255,255,255,0.06); border-radius: 0 14px 14px 0; padding: 12px 14px; font-size: 0.9rem; }
+    .t-item strong { color: #ffc2d4; display: block; margin-bottom: 2px; }
+
+    .memory-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .m-card { border-radius: 16px; padding: 16px 10px; border: 1px solid rgba(255,192,203,0.28); background: rgba(255,255,255,0.07); }
+
+    .constellation { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .star-node { border: 1px solid rgba(255,218,233,0.35); border-radius: 16px; padding: 12px 6px; background: rgba(255,255,255,0.06); cursor: pointer; font-size: 0.82rem; }
     .star-node.active { background: rgba(255,107,149,0.28); border-color: #ffb6c1; }
-    .star-detail {
-      min-height: 58px; padding: 14px; border-radius: 16px;
-      background: rgba(9,6,20,0.55); color: #ffe6f0; font-style: italic;
-    }
+    .star-detail { min-height: 54px; padding: 12px; border-radius: 14px; background: rgba(9,6,20,0.55); color: #ffe6f0; font-style: italic; font-size: 0.9rem; margin-bottom: 14px; }
 
-    .promise-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px; text-align: left; margin-bottom: 14px;
-    }
-    .p-card {
-      padding: 13px 15px; border-radius: 16px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,192,203,0.25);
-      font-size: 0.9rem;
-    }
+    .promise-grid { display: grid; grid-template-columns: 1fr; gap: 8px; text-align: left; margin-bottom: 14px; }
+    .p-card { padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,192,203,0.25); font-size: 0.88rem; }
 
-    /* Original Sumo Night-Sky Section (Sabse Last) */
+    .locked-section { display: none; }
+    .locked-section.unlocked { display: flex; flex-direction: column; gap: 16px; }
+
     .card {
       position: relative; z-index: 2;
       background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
-      backdrop-filter: blur(22px); border: 1px solid rgba(255,192,203,0.35);
-      border-radius: 34px; padding: 46px 32px 34px; width: 100%;
-      touch-action: pan-y; cursor: grab;
-      box-shadow: 0 25px 65px rgba(0,0,0,0.62);
+      backdrop-filter: blur(20px); border: 1px solid rgba(255,192,203,0.35);
+      border-radius: 28px; padding: 34px 20px 26px; width: 100%;
+      touch-action: pan-y; cursor: grab; box-shadow: 0 22px 56px rgba(0,0,0,0.6);
     }
     .hero-name {
-      font-family: 'Great Vibes', cursive; font-size: 5.2rem; line-height: 1.08;
+      font-family: 'Great Vibes', cursive; font-size: 4.3rem; line-height: 1.06;
       background: linear-gradient(90deg, #fff5f8, #ffc2d4, #ffe5ec);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .subtitle { font-size: 0.82rem; color: #ebd0e3; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; }
-    .divider { width: 110px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,182,193,0.9), transparent); margin: 0 auto 22px; }
-    .shayari-box {
-      min-height: 150px; display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.24rem; line-height: 1.85;
-      margin-bottom: 24px;
-    }
-    .caret { display: inline-block; width: 2px; height: 1.15em; background: #ffb6c1; margin-left: 4px; animation: blink 0.9s infinite; }
+    .subtitle { font-size: 0.74rem; color: #ebd0e3; letter-spacing: 2.2px; text-transform: uppercase; margin-bottom: 14px; }
+    .divider { width: 92px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,182,193,0.9), transparent); margin: 0 auto 18px; }
+    .shayari-box { min-height: 142px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.12rem; line-height: 1.8; margin-bottom: 20px; }
+    .caret { display: inline-block; width: 2px; height: 1.1em; background: #ffb6c1; margin-left: 4px; animation: blink 0.9s infinite; }
     @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
 
-    .swipe-track {
-      position: relative; height: 54px; max-width: 340px; margin: 0 auto;
-      border-radius: 999px; background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,192,203,0.35); display: flex; align-items: center; padding: 5px;
-    }
-    .swipe-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.84rem; color: rgba(255,232,240,0.85); pointer-events: none; }
-    .swipe-thumb {
-      position: relative; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #ff6b95, #c084fc);
-      display: flex; align-items: center; justify-content: center; cursor: ew-resize;
-    }
+    .swipe-track { position: relative; height: 50px; width: 100%; max-width: 320px; margin: 0 auto; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,192,203,0.35); display: flex; align-items: center; padding: 5px; }
+    .swipe-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: rgba(255,232,240,0.85); pointer-events: none; }
+    .swipe-thumb { position: relative; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #ff6b95, #c084fc); display: flex; align-items: center; justify-content: center; cursor: ew-resize; }
+    .final-vow { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,192,203,0.25); font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.9rem; color: #ffe8f2; }
 
-    .final-vow {
-      margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,192,203,0.25);
-      font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.96rem; color: #ffe8f2;
-    }
+    .story-section { display: flex; flex-direction: column; gap: 12px; }
+    .story-heading { font-family: 'Great Vibes', cursive; font-size: 2.7rem; color: #ffe3ec; }
+    .story-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,192,203,0.26); border-radius: 20px; padding: 18px; text-align: left; }
+    .story-card h3 { font-family: 'Playfair Display', serif; color: #ffc2d4; margin-bottom: 5px; font-size: 1.08rem; }
+    .story-card p { font-size: 0.9rem; line-height: 1.68; color: #fff4f8; }
+    .story-closing { padding: 18px; border-radius: 18px; border: 1px solid rgba(255,192,203,0.35); background: rgba(255,107,149,0.12); font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; }
 
-    .story-section { display: flex; flex-direction: column; gap: 16px; }
-    .story-heading { font-family: 'Great Vibes', cursive; font-size: 3.1rem; color: #ffe3ec; }
-    .story-card {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,192,203,0.26);
-      border-radius: 22px; padding: 20px 24px; text-align: left;
-    }
-    .story-card h3 { font-family: 'Playfair Display', serif; color: #ffc2d4; margin-bottom: 6px; }
-    .story-card p { font-size: 0.96rem; line-height: 1.72; color: #fff4f8; }
-    .story-closing {
-      padding: 20px; border-radius: 20px; border: 1px solid rgba(255,192,203,0.35);
-      background: rgba(255,107,149,0.12); font-family: 'Playfair Display', serif; font-style: italic;
-    }
-
-    .note-box {
-      padding: 22px 24px; border-radius: 24px;
-      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,192,203,0.34); text-align: left;
-    }
-    .note-textarea {
-      width: 100%; min-height: 112px; border-radius: 16px;
-      border: 1px solid rgba(255,192,203,0.32); background: rgba(9,6,20,0.65);
-      color: #fff; font-family: 'Poppins', sans-serif; padding: 14px; margin-top: 10px;
-    }
-    .note-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
-    .note-btn {
-      border: none; border-radius: 999px; padding: 10px 18px; font-weight: 600;
-      cursor: pointer; color: #fff; background: linear-gradient(135deg, #ff6b95, #c084fc);
-    }
+    .note-box { padding: 18px; border-radius: 22px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,192,203,0.34); text-align: left; }
+    .note-textarea { width: 100%; min-height: 105px; border-radius: 14px; border: 1px solid rgba(255,192,203,0.32); background: rgba(9,6,20,0.65); color: #fff; font-family: 'Poppins', sans-serif; padding: 12px; margin-top: 8px; font-size: 0.92rem; }
+    .note-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .note-btn { border: none; border-radius: 999px; padding: 9px 16px; font-weight: 600; cursor: pointer; color: #fff; background: linear-gradient(135deg, #ff6b95, #c084fc); font-size: 0.84rem; }
     .note-btn.secondary { background: rgba(255,255,255,0.12); }
-    .note-status { margin-left: auto; font-size: 0.85rem; color: #ffc2d4; }
+    .note-status { margin-left: auto; font-size: 0.82rem; color: #ffc2d4; }
 
-    .song-badge {
-      position: fixed; bottom: 14px; right: 14px; z-index: 15;
-      background: rgba(15,10,30,0.82); border: 1px solid rgba(255,192,203,0.35);
-      padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; color: #ffe4ec;
-      cursor: pointer;
-    }
+    .song-badge { position: fixed; bottom: 12px; right: 12px; z-index: 15; background: rgba(15,10,30,0.86); border: 1px solid rgba(255,192,203,0.35); padding: 8px 13px; border-radius: 999px; font-size: 0.76rem; color: #ffe4ec; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -289,21 +209,15 @@
 
   <div id="welcome-screen" onclick="startSurprise()">
     <div class="welcome-name">Sumo ❤️</div>
-    <p>Pehle ek chhota sa proposal, memories, promises — aur end mein tumhara night-sky...</p>
-    <button class="btn" type="button" onclick="event.stopPropagation(); startSurprise();">Tap to Open ✨</button>
+    <p>Phone-first surprise — proposal, 3D art memories, promises &amp; night-sky.</p>
+    <button class="btn" type="button" onclick="event.stopPropagation(); startSurprise();">Tap to Begin ✨</button>
   </div>
 
-  <nav class="top-bar" id="nav-bar">
-    <button class="pill active" type="button" onclick="scrollToId('sec-proposal')">1. Proposal</button>
-    <button class="pill" type="button" onclick="scrollToId('sec-memories')">2. Memories</button>
-    <button class="pill" type="button" onclick="scrollToId('sec-promises')">3. Promises</button>
-    <button class="pill" type="button" onclick="scrollToId('sec-stars')">4. Dreams</button>
-    <button class="pill" type="button" onclick="scrollToId('love-card')">5. Sumo Night-Sky</button>
-  </nav>
-
   <main class="stage">
-    <!-- 1. Interactive Proposal Flow (video_1.mp4 style) -->
-    <section class="glass-panel" id="sec-proposal">
+    <div class="progress-bar" id="progress-label">Chapter 1 / 8 — Proposal</div>
+
+    <!-- Step 1 -->
+    <section class="glass-panel" id="step-1">
       <div class="sticker" id="q-sticker">🥺</div>
       <h2 class="step-title" id="q-title">Be honest with me, Sumo...</h2>
       <p class="step-sub" id="q-sub">Do you trust me?</p>
@@ -311,60 +225,131 @@
         <button class="btn" id="yes-btn" type="button" onclick="answerProposal()">Yes, I do 💕</button>
         <button class="dodge-btn" id="no-btn" type="button" onmouseover="dodgeNo()" onclick="dodgeNo()">No 🙈</button>
       </div>
-      <p id="q-status" style="margin-top:12px; color:#ffc2d4; font-size:0.92rem;"></p>
+      <p id="q-status" style="margin-top:10px; color:#ffc2d4; font-size:0.86rem;"></p>
     </section>
 
-    <!-- 2. Memories Slider + Secret Envelope -->
-    <section class="glass-panel" id="sec-memories">
-      <h2 class="step-title">Our Little World</h2>
-      <p class="step-sub">Swipe karke scenes dekho, phir neeche envelope tap karo</p>
+    <!-- Step 2: 2D/3D Illustrated Memories (No Real Photos) -->
+    <section class="glass-panel" id="step-2" style="display:none;">
+      <h2 class="step-title">Our Little World (3D Art)</h2>
+      <p class="step-sub">Swipe karke 3D scenes dekho</p>
       <div class="carousel">
-        <div class="slide-card s1">
-          <h4>Pehli Mulakat</h4>
+        <div class="art-card">
+          <div class="art-canvas">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff8fb1"/><stop offset="100%" stop-color="#311042"/>
+                </linearGradient>
+                <radialGradient id="orb1" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#fff5f8"/><stop offset="100%" stop-color="#ff6b95"/>
+                </radialGradient>
+              </defs>
+              <rect width="400" height="220" fill="url(#g1)"/>
+              <circle cx="200" cy="95" r="54" fill="url(#orb1)" opacity="0.9"/>
+              <path d="M0 175 Q110 130 220 175 T400 165 L400 220 L0 220 Z" fill="#180a29"/>
+              <circle cx="95" cy="52" r="5" fill="#ffe4ec"/><circle cx="310" cy="68" r="7" fill="#fbcfe8"/>
+            </svg>
+          </div>
+          <h4>Memory 01 — Starlit Tree</h4>
           <p>Jahan waqt ruk gaya aur dil ne Sumo ko chun liya.</p>
         </div>
-        <div class="slide-card s2">
-          <h4>Golden Sunset</h4>
+
+        <div class="art-card">
+          <div class="art-canvas">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7c2d12"/><stop offset="55%" stop-color="#db2777"/><stop offset="100%" stop-color="#1e1b4b"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="220" fill="url(#g2)"/>
+              <circle cx="200" cy="122" r="46" fill="#fde68a"/>
+              <rect x="0" y="155" width="400" height="65" fill="#0f0b24" opacity="0.78"/>
+              <path d="M130 175 L270 175" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h4>Memory 02 — Golden Shore</h4>
           <p>Har shaam ke saath tumhari hansi aur pyaari lagti hai.</p>
         </div>
-        <div class="slide-card s3">
-          <h4>Midnight Talks</h4>
+
+        <div class="art-card">
+          <div class="art-canvas">
+            <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#09060f"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="220" fill="url(#g3)"/>
+              <circle cx="290" cy="64" r="26" fill="#fffdf5"/>
+              <polygon points="200,58 214,92 250,95 222,118 231,154 200,134 169,154 178,118 150,95 186,92" fill="#f9a8d4" opacity="0.88"/>
+            </svg>
+          </div>
+          <h4>Memory 03 — Velvet Orbit</h4>
           <p>Taaron ke neeche lambi baatein aur befikar sukoon.</p>
         </div>
       </div>
+      <button class="btn" type="button" onclick="goStep(3)">See My Message →</button>
+    </section>
 
-      <div class="envelope-box" onclick="toggleLetter()">
+    <!-- Step 3 -->
+    <section class="glass-panel" id="step-3" style="display:none;">
+      <h2 class="step-title">This is just for you...</h2>
+      <div class="envelope-box" onclick="openLetter()">
         <div style="font-size:2rem;">💌</div>
-        <strong>This is just for you — Tap to open letter</strong>
+        <strong>Tap to see what's inside</strong>
         <div class="letter-body" id="secret-letter" style="display:none;">
-          Sumo, in your eyes I found my home, and in your voice my calm. Every sunrise feels warmer because you exist. Bas end tak scroll karo — wahan tumhara night-sky aur shayari wait kar rahi hai.
+          Everything. I can't imagine my life without you in it. In your eyes, I found my home. In your heart, I found my love. In your soul, I found my forever. Forever yours, Sumo.
         </div>
       </div>
-    </section>
-
-    <!-- 3. Promises Timeline (video_2.mp4 style) -->
-    <section class="glass-panel" id="sec-promises">
-      <h2 class="step-title">A Few Promises From Me To You</h2>
-      <p class="step-sub">Chapter I — Quiet promises for every season</p>
-      <div class="timeline">
-        <div class="t-item"><strong>Always Be There</strong>Doori ho ya shor, main tumhare saath khada rahunga.</div>
-        <div class="t-item"><strong>Understanding Us</strong>Baaton se zyada tumhari khamoshi samjhunga.</div>
-        <div class="t-item"><strong>Your Safe Place</strong>Jahan tum bina dare apni har baat keh sako.</div>
+      <div style="margin-top:16px;">
+        <button class="btn" type="button" onclick="goStep(4)">Yes, I'm Yours Forever! 💘</button>
       </div>
     </section>
 
-    <!-- 4. Constellation Dreams -->
-    <section class="glass-panel" id="sec-promises-grid">
-      <h2 class="step-title" id="sec-stars">A Constellation Of Our Dreams</h2>
+    <!-- Step 4 -->
+    <section class="glass-panel" id="step-4" style="display:none;">
+      <div class="sticker">🎉</div>
+      <h2 class="step-title">You made me the happiest!</h2>
+      <p class="step-sub">Thank you for saying yes — I promise to love you forever.</p>
+      <button class="btn" type="button" onclick="goStep(5)">Continue to Promises →</button>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="glass-panel" id="step-5" style="display:none;">
+      <h2 class="step-title">A few promises from me to you</h2>
+      <p class="step-sub">Chapter I — Six quiet promises, kept by heart.</p>
+      <div class="timeline">
+        <div class="t-item"><strong>Always be there</strong>Before, during, after — I stay.</div>
+        <div class="t-item"><strong>Understanding us</strong>With words, without words, and quiet parts.</div>
+        <div class="t-item"><strong>Your safe place</strong>You always have a home in me.</div>
+        <div class="t-item"><strong>I'll always listen</strong>Every story, every sigh, every dream.</div>
+      </div>
+      <button class="btn" type="button" onclick="goStep(6)">Continue 💕</button>
+    </section>
+
+    <!-- Step 6 -->
+    <section class="glass-panel" id="step-6" style="display:none;">
+      <h2 class="step-title">Made with love, in every detail.</h2>
+      <div class="memory-grid">
+        <div class="m-card"><strong>3D ART 01</strong><p style="font-size:0.84rem; margin-top:4px;">First sparks</p></div>
+        <div class="m-card"><strong>3D ART 02</strong><p style="font-size:0.84rem; margin-top:4px;">Late night talks</p></div>
+        <div class="m-card"><strong>3D ART 03</strong><p style="font-size:0.84rem; margin-top:4px;">Golden hours</p></div>
+        <div class="m-card"><strong>3D ART 04</strong><p style="font-size:0.84rem; margin-top:4px;">Forever starts here</p></div>
+      </div>
+      <button class="btn" type="button" onclick="goStep(7)">Continue ✨</button>
+    </section>
+
+    <!-- Step 7 -->
+    <section class="glass-panel" id="step-7" style="display:none;">
+      <h2 class="step-title">A constellation of our dreams</h2>
       <div class="constellation">
         <div class="star-node active" onclick="pickStar(0, this)">✨ <strong>Every Day</strong></div>
         <div class="star-node" onclick="pickStar(1, this)">🌙 <strong>Through It All</strong></div>
         <div class="star-node" onclick="pickStar(2, this)">💫 <strong>Always Next</strong></div>
       </div>
-      <div class="star-detail" id="star-detail">
-        Quick mornings, slow evenings — just holding your hand, Sumo.
-      </div>
-      <div style="margin-top:18px;" class="promise-grid">
+      <div class="star-detail" id="star-detail">Quick mornings, slow evenings — just holding your hand.</div>
+      <div class="promise-grid">
         <div class="p-card">❤️ I'll always listen</div>
         <div class="p-card">❤️ I'll always support you</div>
         <div class="p-card">❤️ I'll always understand</div>
@@ -372,73 +357,65 @@
         <div class="p-card">❤️ I'll always guide you</div>
         <div class="p-card">❤️ I'll always be proud of you</div>
       </div>
-      <button class="btn ghost" type="button" onclick="scrollToId('love-card')">Neeche Sumo Night-Sky Dekho ↓</button>
+      <button class="btn" type="button" onclick="goStep(8)">Continue 💗</button>
     </section>
 
-    <!-- 5. Aapka Original Night-Sky + Shayari + Note Section (Sabse Last) -->
-    <div class="card" id="love-card">
-      <div class="hero-name" onclick="triggerLoveRain30s()">Sumo</div>
-      <div class="subtitle">Mera Chaand, Mere Taare, Meri Duniya</div>
-      <div class="divider"></div>
-      <div class="shayari-box" id="shayari-box">
-        <span id="shayari-text"></span><span class="caret"></span>
-      </div>
-      <div class="swipe-track" id="swipe-track">
-        <div class="swipe-thumb" id="swipe-thumb">➔</div>
-        <div class="swipe-label">Slide karke next shayari dekho</div>
-      </div>
-      <div class="final-vow">
-        “Hamara rishta sirf pal bhar ka nahi, har vishwas aur har waade ka hai — Sumo, hamesha saath.”
-      </div>
-    </div>
+    <!-- Step 8 -->
+    <section class="glass-panel" id="step-8" style="display:none;">
+      <div class="sticker">💗</div>
+      <h2 class="step-title">The Forever Promise</h2>
+      <p class="step-sub">I'm always proud of you. <strong>Home is wherever you are.</strong></p>
+      <button class="btn" type="button" onclick="unlockFinalSumoSection()">Unlock Sumo Night-Sky ✨</button>
+    </section>
 
-    <section class="story-section" id="relationship-story">
-      <div class="story-heading">Hamara Rishta, Sumo</div>
-      <div class="story-card">
-        <h3>1. Beinteha Vishwas</h3>
-        <p>Hamara rishta sirf achhe dinon ka nahi hai; yeh us bharose par tika hai jahan shaq ki koi jagah nahi.</p>
-      </div>
-      <div class="story-card">
-        <h3>2. Khamoshi Mein Bhi Samajh</h3>
-        <p>Tumhari ek chhoti si chuppi ya thaki hui awaaz bhi main samajh leta hoon, Sumo.</p>
-      </div>
-      <div class="story-card">
-        <h3>3. Har Mausam Ka Saath</h3>
-        <p>Chahe dhoop ho ya baarish, main haath chhodne walon mein se nahi hoon.</p>
-      </div>
-      <div class="story-card">
-        <h3>4. Hamesha Ka Kal</h3>
-        <p>Aane wale har saal mein main tumhe aur zyada samajhna aur sambhalna chahta hoon.</p>
-      </div>
-      <div class="story-closing">
-        “Waqt guzar jaaye, par hamara vishwas kabhi kam na ho — Sumo, tum mera aaj bhi ho aur mera hamesha bhi.”
-      </div>
-
-      <div class="note-box">
-        <h3>Sumo Ke Dil Ki Baat</h3>
-        <textarea class="note-textarea" id="sumo-note-input" placeholder="Apna message ya dil ki baat yahan likho..."></textarea>
-        <div class="note-actions">
-          <button class="note-btn" type="button" onclick="saveSumoNote()">Save Karo</button>
-          <button class="note-btn secondary" type="button" onclick="copySumoNote()">Copy</button>
-          <button class="note-btn secondary" type="button" onclick="downloadSumoNote()">Download .txt</button>
-          <span class="note-status" id="note-status"></span>
+    <!-- Sabse Last: Sumo Night-Sky + 520+ Shayari + Hamara Rishta + Note -->
+    <div class="locked-section" id="final-sumo-section">
+      <div class="card" id="love-card">
+        <div class="hero-name">Sumo</div>
+        <div class="subtitle">Mera Chaand, Mere Taare, Meri Duniya</div>
+        <div class="divider"></div>
+        <div class="shayari-box" id="shayari-box">
+          <span id="shayari-text"></span><span class="caret"></span>
+        </div>
+        <div class="swipe-track" id="swipe-track">
+          <div class="swipe-thumb" id="swipe-thumb">➔</div>
+          <div class="swipe-label">Slide karke next shayari dekho</div>
+        </div>
+        <div class="final-vow">
+          “Hamara rishta sirf pal bhar ka nahi, har vishwas aur har waade ka hai — Sumo, hamesha saath.”
         </div>
       </div>
-    </section>
+
+      <section class="story-section" id="relationship-story">
+        <div class="story-heading">Hamara Rishta, Sumo</div>
+        <div class="story-card"><h3>1. Beinteha Vishwas</h3><p>Hamara rishta sirf achhe dinon ka nahi hai; yeh us bharose par tika hai jahan shaq ki koi jagah nahi.</p></div>
+        <div class="story-card"><h3>2. Khamoshi Mein Bhi Samajh</h3><p>Tumhari ek chhoti si chuppi ya thaki hui awaaz bhi main samajh leta hoon, Sumo.</p></div>
+        <div class="story-card"><h3>3. Har Mausam Ka Saath</h3><p>Chahe dhoop ho ya baarish, main haath chhodne walon mein se nahi hoon.</p></div>
+        <div class="story-card"><h3>4. Hamesha Ka Kal</h3><p>Aane wale har saal mein main tumhe aur zyada samajhna aur sambhalna chahta hoon.</p></div>
+        <div class="story-closing">“Waqt guzar jaaye, par hamara vishwas kabhi kam na ho — Sumo, tum mera aaj bhi ho aur mera hamesha bhi.”</div>
+
+        <div class="note-box">
+          <h3>Sumo Ke Dil Ki Baat</h3>
+          <textarea class="note-textarea" id="sumo-note-input" placeholder="Apna message ya dil ki baat yahan likho..."></textarea>
+          <div class="note-actions">
+            <button class="note-btn" type="button" onclick="saveSumoNote()">Save Karo</button>
+            <button class="note-btn secondary" type="button" onclick="copySumoNote()">Copy</button>
+            <button class="note-btn secondary" type="button" onclick="downloadSumoNote()">Download .txt</button>
+            <span class="note-status" id="note-status"></span>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <button class="song-badge" id="song-badge" type="button" onclick="nextSongManual()">🎵 Song 1/3 (Next)</button>
 
   <script>
-    // 2-3 songs playlist (GitHub repo mein song1.mp3, song2.mp3, song3.mp3 upload karein)
+    const SONG_URL = "";
     const PLAYLIST = ["song1.mp3", "song2.mp3", "song3.mp3"];
-    let songIndex = 0;
-    let musicStarted = false;
-    let fallbackTimer = null;
+    let songIndex = 0, musicStarted = false, fallbackTimer = null;
 
-    function updateSongBadge(label) {
-      document.getElementById("song-badge").textContent = label;
-    }
+    function updateSongBadge(label) { document.getElementById("song-badge").textContent = label; }
 
     function playFallbackMelody() {
       if (fallbackTimer) return;
@@ -450,16 +427,13 @@
       let step = 0;
       const playNote = () => {
         const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(notes[step % notes.length], now);
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.exponentialRampToValueAtTime(0.045, now + 0.15);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
         osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 1.6);
-        step++;
+        osc.start(now); osc.stop(now + 1.6); step++;
       };
       playNote();
       fallbackTimer = setInterval(playNote, 1150);
@@ -470,19 +444,16 @@
       const audio = document.getElementById("bg-audio");
       audio.volume = 1;
       songIndex = idx % PLAYLIST.length;
-      try {
-        audio.src = PLAYLIST[songIndex];
-        audio.load();
-        await audio.play();
-        updateSongBadge(`🎵 Song ${songIndex + 1}/${PLAYLIST.length} (Next)`);
-      } catch (_) {
-        const nextTry = songIndex + 1;
-        if (nextTry < PLAYLIST.length) {
-          playPlaylistSong(nextTry);
-        } else {
-          playFallbackMelody();
-        }
+      const sources = SONG_URL.trim() && idx === 0 ? [SONG_URL.trim(), PLAYLIST[0]] : [PLAYLIST[songIndex]];
+      for (const src of sources) {
+        try {
+          audio.src = src; audio.load(); await audio.play();
+          updateSongBadge(`🎵 Song ${songIndex + 1}/${PLAYLIST.length} (Next)`);
+          return;
+        } catch (_) {}
       }
+      if (songIndex + 1 < PLAYLIST.length) playPlaylistSong(songIndex + 1);
+      else playFallbackMelody();
     }
 
     function startMusic() {
@@ -492,28 +463,46 @@
     }
 
     function nextSongManual() {
-      if (fallbackTimer) {
-        clearInterval(fallbackTimer);
-        fallbackTimer = null;
-      }
+      if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
       playPlaylistSong((songIndex + 1) % PLAYLIST.length);
     }
 
-    // Proposal steps
+    const stepNames = {
+      1: "Chapter 1 / 8 — Proposal", 2: "Chapter 2 / 8 — 3D Memories",
+      3: "Chapter 3 / 8 — Secret Letter", 4: "Chapter 4 / 8 — Celebration",
+      5: "Chapter 5 / 8 — Promises", 6: "Chapter 6 / 8 — Detail Cards",
+      7: "Chapter 7 / 8 — Constellation", 8: "Chapter 8 / 8 — Forever Promise"
+    };
+
+    function goStep(n) {
+      for (let i = 1; i <= 8; i++) {
+        const el = document.getElementById(`step-${i}`);
+        el.classList.remove("hidden");
+        el.style.display = i === n ? "block" : "none";
+      }
+      document.getElementById("progress-label").textContent = stepNames[n] || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function unlockFinalSumoSection() {
+      const sec = document.getElementById("final-sumo-section");
+      sec.classList.add("unlocked");
+      document.getElementById("progress-label").textContent = "Unlocked — Sumo Night-Sky & Shayari";
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     const proposalSteps = [
       { sticker: "🥺", title: "Be honest with me, Sumo...", sub: "Do you trust me?", yes: "Yes, I do 💕" },
       { sticker: "😻", title: "One more thing...", sub: "Do you also love me?", yes: "Yes, I love you! 💘" },
       { sticker: "🫶", title: "Last question, I promise!", sub: "Will you be mine forever?", yes: "Yes, forever! 💍" },
-      { sticker: "💖", title: "Just Say YES!", sub: "Let's make this moment magical.", yes: "Yes, I'll Say YES! ✨" }
+      { sticker: "💖", title: "Just Say YES!", sub: "Come on, don't make me wait!", yes: "Yes, I'll Say YES! ✨" }
     ];
     let propIdx = 0;
 
     function dodgeNo() {
       const btn = document.getElementById("no-btn");
-      const x = (Math.random() * 140 - 70).toFixed(0);
-      const y = (Math.random() * 44 - 22).toFixed(0);
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-      document.getElementById("q-status").textContent = "Haha, yeh button nahi maanega 😄";
+      btn.style.transform = `translate(${(Math.random() * 110 - 55).toFixed(0)}px, ${(Math.random() * 34 - 17).toFixed(0)}px)`;
+      document.getElementById("q-status").textContent = "No option bhaag raha hai 😄";
     }
 
     function answerProposal() {
@@ -528,21 +517,14 @@
         document.getElementById("yes-btn").textContent = s.yes;
         document.getElementById("q-status").textContent = "";
       } else {
-        document.getElementById("q-sticker").textContent = "🎉";
-        document.getElementById("q-title").textContent = "You made me the happiest, Sumo!";
-        document.getElementById("q-sub").textContent = "I promise to love you forever and always.";
-        document.getElementById("q-choices").innerHTML = `<button class="btn" type="button" onclick="scrollToId('love-card')">Sumo Night-Sky Par Chalo ↓</button>`;
-        triggerLoveRain30s();
+        goStep(2);
       }
     }
 
-    function toggleLetter() {
-      const el = document.getElementById("secret-letter");
-      el.style.display = el.style.display === "none" ? "block" : "none";
-    }
+    function openLetter() { document.getElementById("secret-letter").style.display = "block"; }
 
     const starTexts = [
-      "Quick mornings, slow evenings — just holding your hand, Sumo.",
+      "Quick mornings, slow evenings — just holding your hand.",
       "No distance, no storm — I've always got your back.",
       "Wherever we are, I'm always your safest place."
     ];
@@ -552,11 +534,6 @@
       document.getElementById("star-detail").textContent = starTexts[i];
     }
 
-    function scrollToId(id) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    // 520+ Hinglish Shayari
     const coreQuotes = [
       "Is taaron bhare aasmaan se bhi zyada khoobsurat ho tum, Sumo,\nJab se zindagi mein aayi ho, har andheri raat roshan lagti hai.",
       "Hawaon se keh do ki zara aahista chalein,\nMeri jaan Sumo ki hansi mein mera saara sukoon basta hai.",
@@ -582,26 +559,20 @@
     ];
     const quotes = [...coreQuotes];
     for (let i = 0; i < firstLines.length; i++) {
-      for (let j = 0; j < secondLines.length; j++) {
-        quotes.push(`${firstLines[i]}\n${secondLines[j]}`);
-      }
+      for (let j = 0; j < secondLines.length; j++) quotes.push(`${firstLines[i]}\n${secondLines[j]}`);
     }
     while (quotes.length < 520) quotes.push(coreQuotes[quotes.length % coreQuotes.length]);
 
-    let currentIndex = 0, typingTimer = null, rainInterval = null, rainStopTimer = null;
+    let currentIndex = 0, typingTimer = null;
     const shayariText = document.getElementById("shayari-text");
     const card = document.getElementById("love-card");
     const track = document.getElementById("swipe-track");
     const thumb = document.getElementById("swipe-thumb");
 
     function typeQuote(text) {
-      clearInterval(typingTimer);
-      shayariText.innerHTML = "";
-      let idx = 0;
+      clearInterval(typingTimer); shayariText.innerHTML = ""; let idx = 0;
       typingTimer = setInterval(() => {
-        const ch = text[idx];
-        shayariText.innerHTML += ch === "\n" ? "<br>" : ch;
-        idx++;
+        const ch = text[idx]; shayariText.innerHTML += ch === "\n" ? "<br>" : ch; idx++;
         if (idx >= text.length) clearInterval(typingTimer);
       }, 22);
     }
@@ -609,19 +580,15 @@
     function spawnBurst(x, y) {
       const icons = ["❤️", "💖", "✨", "💕"];
       for (let i = 0; i < 8; i++) {
-        const h = document.createElement("div");
-        h.className = "burst-heart";
-        h.textContent = icons[i % icons.length];
+        const h = document.createElement("div"); h.className = "burst-heart"; h.textContent = icons[i % icons.length];
         const angle = (Math.PI * 2 * i) / 8;
         h.style.left = x + "px"; h.style.top = y + "px";
-        h.style.setProperty("--dx", Math.cos(angle) * 75 + "px");
-        h.style.setProperty("--dy", Math.sin(angle) * 75 + "px");
-        document.body.appendChild(h);
-        setTimeout(() => h.remove(), 1000);
+        h.style.setProperty("--dx", Math.cos(angle) * 70 + "px"); h.style.setProperty("--dy", Math.sin(angle) * 70 + "px");
+        document.body.appendChild(h); setTimeout(() => h.remove(), 950);
       }
     }
 
-    function nextShayari(dir = 1) {
+    function nextShayari() {
       const rect = card.getBoundingClientRect();
       spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
       currentIndex = (currentIndex + 1) % quotes.length;
@@ -638,84 +605,48 @@
       thumb.style.transform = `translateX(${offset}px)`;
     };
     const up = () => {
-      if (!dragging) return;
-      dragging = false;
+      if (!dragging) return; dragging = false;
       const max = track.clientWidth - thumb.clientWidth - 10;
-      if (offset >= max * 0.65) nextShayari(1);
+      if (offset >= max * 0.65) nextShayari();
       offset = 0; thumb.style.transform = "translateX(0)";
     };
     thumb.addEventListener("mousedown", down); window.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
     thumb.addEventListener("touchstart", down, { passive: true }); window.addEventListener("touchmove", move, { passive: true }); window.addEventListener("touchend", up);
 
-    function triggerLoveRain30s() {
-      clearInterval(rainInterval); clearTimeout(rainStopTimer);
-      const phrases = ["I Love You", "I Love Sumo", "Sumo Meri Jaan"];
-      const colors = ["#ffd1dc", "#ffe4ec", "#f5d0fe", "#fff5f8"];
-      const spawn = () => {
-        const drop = document.createElement("div");
-        drop.className = "rain-item";
-        drop.textContent = phrases[Math.floor(Math.random() * phrases.length)];
-        drop.style.color = colors[Math.floor(Math.random() * colors.length)];
-        drop.style.fontSize = (Math.random() * 16 + 26) + "px";
-        drop.style.left = (Math.random() * 82 + 4) + "vw";
-        const dur = Math.random() * 2.4 + 3.6;
-        drop.style.animationDuration = dur + "s";
-        document.body.appendChild(drop);
-        setTimeout(() => drop.remove(), (dur + 0.4) * 1000);
-      };
-      for (let i = 0; i < 6; i++) spawn();
-      rainInterval = setInterval(spawn, 260);
-      rainStopTimer = setTimeout(() => { clearInterval(rainInterval); rainInterval = null; }, 30000);
-    }
-
     function createStars() {
       const c = document.getElementById("stars-container");
-      for (let i = 0; i < 130; i++) {
-        const s = document.createElement("div");
-        s.className = "star";
-        const sz = Math.random() * 2.5 + 1;
+      for (let i = 0; i < 110; i++) {
+        const s = document.createElement("div"); s.className = "star"; const sz = Math.random() * 2.4 + 1;
         s.style.width = sz + "px"; s.style.height = sz + "px";
         s.style.top = Math.random() * 100 + "vh"; s.style.left = Math.random() * 100 + "vw";
-        s.style.animationDuration = Math.random() * 2 + 1.5 + "s";
-        c.appendChild(s);
+        s.style.animationDuration = Math.random() * 2 + 1.5 + "s"; c.appendChild(s);
       }
     }
 
     function createShootingStars() {
       setInterval(() => {
-        const s = document.createElement("div");
-        s.className = "shooting-star";
+        const s = document.createElement("div"); s.className = "shooting-star";
         s.style.top = Math.random() * 45 + "vh"; s.style.left = (Math.random() * 50 + 50) + "vw";
-        document.body.appendChild(s);
-        setTimeout(() => s.remove(), 2300);
-      }, 4200);
+        document.body.appendChild(s); setTimeout(() => s.remove(), 2300);
+      }, 4500);
     }
 
     function createFloatingElements() {
       const texts = ["Sumo ❤️", "I Love You", "Sumo Meri Jaan", "Hamesha Tumhara"];
       setInterval(() => {
-        const el = document.createElement("div");
-        el.className = "float-item float-text";
+        const el = document.createElement("div"); el.className = "float-item float-text";
         el.textContent = texts[Math.floor(Math.random() * texts.length)];
-        el.style.fontSize = (Math.random() * 12 + 22) + "px";
-        el.style.left = (Math.random() * 88 + 4) + "vw";
-        const dur = Math.random() * 4 + 7;
-        el.style.animationDuration = dur + "s";
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), (dur + 0.5) * 1000);
-      }, 650);
+        el.style.fontSize = (Math.random() * 10 + 20) + "px"; el.style.left = (Math.random() * 82 + 4) + "vw";
+        const dur = Math.random() * 4 + 7; el.style.animationDuration = dur + "s";
+        document.body.appendChild(el); setTimeout(() => el.remove(), (dur + 0.5) * 1000);
+      }, 750);
     }
 
     function startSurprise() {
       document.getElementById("welcome-screen").classList.add("hidden");
       if (!musicStarted) {
-        musicStarted = true;
-        startMusic();
-        createFloatingElements();
-        createShootingStars();
-        typeQuote(quotes[currentIndex]);
+        musicStarted = true; startMusic(); createFloatingElements(); createShootingStars(); typeQuote(quotes[currentIndex]);
       }
-      triggerLoveRain30s();
     }
 
     const NOTE_KEY = "sumo_love_note_v1";
