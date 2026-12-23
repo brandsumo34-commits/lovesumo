@@ -16,15 +16,19 @@
 
     #vignette {
       position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle, transparent 48%, rgba(220, 38, 38, 0.72) 100%);
-      transition: opacity 0.2s ease;
+      background: radial-gradient(circle, transparent 46%, rgba(220, 38, 38, 0.78) 100%);
+      transition: opacity 0.18s ease;
     }
-    #hitMarker {
-      position: fixed; left: 50%; top: 50%; z-index: 4; width: 42px; height: 42px;
-      transform: translate(-50%, -50%) scale(0.7); border: 2px solid #38bdf8; border-radius: 50%;
-      opacity: 0; pointer-events: none; transition: 0.1s;
+    #reticle {
+      position: fixed; left: 50%; top: 50%; z-index: 4; width: 38px; height: 38px;
+      transform: translate(-50%, -50%); border: 2px solid #38bdf8; border-radius: 50%;
+      box-shadow: 0 0 14px rgba(56,189,248,0.85); pointer-events: none; transition: 0.08s;
     }
-    #hitMarker.show { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    #reticle::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
+      transform: translate(-50%, -50%); background: #ef4444; border-radius: 50%;
+    }
+    #reticle.hit { border-color: #fb7185; transform: translate(-50%, -50%) scale(1.3); }
 
     #pauseBtn {
       position: fixed; left: 16px; top: 14px; z-index: 6; width: 42px; height: 42px;
@@ -53,38 +57,43 @@
     #ammoBars span { width: 10px; height: 4px; background: #f8fafc; border-radius: 1px; }
     #ammoBars span.off { background: rgba(255,255,255,0.2); }
     #weaponBtn {
-      position: fixed; right: 14px; top: 56px; z-index: 6; width: 64px; height: 46px;
+      position: fixed; right: 14px; top: 56px; z-index: 6; width: 68px; height: 42px;
       border-radius: 10px; border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(15,23,42,0.55); color: #5eead4; font-weight: 900; font-size: 11px; cursor: pointer;
+      background: rgba(15,23,42,0.65); color: #5eead4; font-weight: 900; font-size: 11px; cursor: pointer;
+    }
+    #gyroBtn {
+      position: fixed; right: 14px; top: 104px; z-index: 6; padding: 6px 10px;
+      border-radius: 10px; border: 1px solid rgba(56,189,248,0.55);
+      background: rgba(15,23,42,0.65); color: #38bdf8; font-weight: 800; font-size: 11px; cursor: pointer;
     }
 
     #callout {
       position: fixed; left: 50%; top: 92px; transform: translateX(-50%); z-index: 5;
-      background: rgba(15,23,42,0.72); padding: 4px 12px; border-radius: 6px;
+      background: rgba(15,23,42,0.78); padding: 4px 12px; border-radius: 6px;
       font-weight: 800; font-size: 12px; letter-spacing: 1px; pointer-events: none;
     }
     #arrowLayer { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
     .dir-tri {
       position: fixed; width: 0; height: 0;
-      border-left: 11px solid transparent; border-right: 11px solid transparent;
-      border-bottom: 20px solid #ef4444; filter: drop-shadow(0 0 6px rgba(239,68,68,0.9));
+      border-left: 12px solid transparent; border-right: 12px solid transparent;
+      border-bottom: 22px solid #ef4444; filter: drop-shadow(0 0 8px rgba(239,68,68,0.95));
     }
 
     .circle-btn {
       position: fixed; z-index: 6; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.8); background: rgba(15,23,42,0.38);
+      border: 2px solid rgba(255,255,255,0.82); background: rgba(15,23,42,0.42);
       color: #fff; font-weight: 800; cursor: pointer; backdrop-filter: blur(4px);
     }
-    .circle-btn:active { transform: scale(0.93); }
+    .circle-btn:active { transform: scale(0.92); }
     #aimBtn { left: 26px; bottom: 48px; width: 78px; height: 78px; font-size: 14px; }
-    #tagBtn { right: 24px; bottom: 38px; width: 92px; height: 92px; font-size: 16px; border-color: rgba(255,255,255,0.92); }
+    #tagBtn { right: 24px; bottom: 38px; width: 92px; height: 92px; font-size: 16px; border-color: #fff; background: rgba(225,29,72,0.68); }
     #reloadBtn { right: 36px; bottom: 144px; width: 58px; height: 58px; font-size: 22px; }
 
     #overlay {
-      position: fixed; inset: 0; z-index: 10; background: rgba(2,6,23,0.92);
+      position: fixed; inset: 0; z-index: 10; background: rgba(2,6,23,0.94);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center;
     }
-    #startBtn { padding: 14px 30px; border: 0; border-radius: 999px; background: #0ea5e9; color: #050914; font-weight: 900; font-size: 16px; cursor: pointer; }
+    #startBtn { padding: 14px 32px; border: 0; border-radius: 999px; background: #0ea5e9; color: #050914; font-weight: 900; font-size: 16px; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -92,11 +101,11 @@
   <video id="cam" autoplay playsinline muted></video>
   <canvas id="gameCanvas"></canvas>
   <div id="vignette"></div>
-  <div id="hitMarker"></div>
+  <div id="reticle"></div>
   <div id="arrowLayer"></div>
 
   <button id="pauseBtn">❚❚</button>
-  <div id="wavePill">WAVE 1</div>
+  <div id="wavePill">WAVE 1 • 0</div>
   <div id="bossWrap" class="hidden">
     <div id="bossLabel">HYDRA</div>
     <div id="bossBarBg"><div id="bossBar"></div></div>
@@ -109,6 +118,7 @@
     <div id="ammoBars"></div>
   </div>
   <button id="weaponBtn">PISTOL</button>
+  <button id="gyroBtn">GYRO: AUTO</button>
   <div id="callout" class="hidden">LOW CHARGE</div>
 
   <button id="aimBtn" class="circle-btn">AIM</button>
@@ -118,7 +128,7 @@
   <div id="overlay">
     <h2>LIGHT WARS WEB AR</h2>
     <p style="max-width:340px;color:#cbd5e1;font-size:14px;">
-      Phone gyro ya laptop drag / A-D se turn karein • AIM (zoom) • TAG / Space • R (reload) • 1/2 (Pistol/Rifle).
+      Phone ghumane par gyro se aim/gun turn hogi • Laptop: Drag / A-D / Arrows • AIM • TAG / Space • R Reload.
     </p>
     <button id="startBtn">START</button>
   </div>
@@ -127,51 +137,119 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
+    // --- Original-Style Web Audio SFX ---
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function sfxLaser(isPistol) {
+      ensureAudio();
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = isPistol ? "triangle" : "sawtooth";
+      osc.frequency.setValueAtTime(isPistol ? 1150 : 880, t);
+      osc.frequency.exponentialRampToValueAtTime(isPistol ? 220 : 140, t + (isPistol ? 0.11 : 0.15));
+      gain.gain.setValueAtTime(0.18, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.16);
+    }
+    function sfxHit(destroyed) {
+      ensureAudio();
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = destroyed ? "square" : "sine";
+      osc.frequency.setValueAtTime(destroyed ? 320 : 1450, t);
+      osc.frequency.exponentialRampToValueAtTime(destroyed ? 55 : 900, t + (destroyed ? 0.28 : 0.06));
+      gain.gain.setValueAtTime(destroyed ? 0.2 : 0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + (destroyed ? 0.3 : 0.07));
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.3);
+    }
+    function sfxReload() {
+      ensureAudio();
+      const t = audioCtx.currentTime;
+      [420, 680].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t + i * 0.18);
+        gain.gain.setValueAtTime(0.12, t + i * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.18 + 0.12);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t + i * 0.18); osc.stop(t + i * 0.18 + 0.13);
+      });
+    }
+    function sfxDamage() {
+      ensureAudio();
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(130, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+      gain.gain.setValueAtTime(0.18, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.2);
+    }
+
+    // --- Three.js Setup ---
     const canvas = document.getElementById("gameCanvas");
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setSize(innerWidth, innerHeight);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 140);
-    scene.add(new THREE.AmbientLight(0xe2e8f0, 1.25));
-    const dirLight = new THREE.DirectionalLight(0x7dd3fc, 1.8);
-    dirLight.position.set(3, 7, 5);
+    const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 160);
+    scene.add(new THREE.AmbientLight(0xe2e8f0, 1.35));
+    const dirLight = new THREE.DirectionalLight(0x7dd3fc, 2.0);
+    dirLight.position.set(4, 9, 6);
     scene.add(dirLight);
 
-    const gloveMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.72, metalness: 0.25 });
-    const armMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.65 });
-    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.75 });
-    const tealMat = new THREE.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.35, metalness: 0.4 });
-    const camoMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b8, roughness: 0.55 });
-    const neonCyan = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.5 });
-    const redEye = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 1.6 });
+    const gloveMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.65, metalness: 0.3 });
+    const armMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.38, metalness: 0.7 });
+    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.8 });
+    const tealMat = new THREE.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.32, metalness: 0.45 });
+    const camoMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b8, roughness: 0.48 });
+    const neonCyan = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.7 });
+    const redEye = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 1.9 });
 
+    // --- Detailed Sci-Fi Blaster Rig ---
     const viewRig = new THREE.Group();
     const rifleGroup = new THREE.Group();
-    const rBody = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.15, 0.72), camoMat);
-    const rStripe = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.03, 0.62), neonCyan);
-    rStripe.position.set(0, 0.04, -0.02);
-    const rBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.35, 10), darkMetal);
+    const rBody = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.15, 0.76), camoMat);
+    const rStripe = new THREE.Mesh(new THREE.BoxGeometry(0.142, 0.032, 0.68), neonCyan);
+    rStripe.position.set(0, 0.045, -0.02);
+    const rBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 0.42, 12), darkMetal);
     rBarrel.rotation.x = Math.PI / 2;
-    rBarrel.position.set(0, 0.04, -0.52);
-    const rSight = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.008, 8, 16), darkMetal);
-    rSight.position.set(0, 0.12, -0.25);
-    const rRearSight = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, 0.04), camoMat);
-    rRearSight.position.set(0, 0.11, 0.25);
-    rifleGroup.add(rBody, rStripe, rBarrel, rSight, rRearSight);
+    rBarrel.position.set(0, 0.04, -0.56);
+    const rMuzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.08, 12), neonCyan);
+    rMuzzle.rotation.x = Math.PI / 2;
+    rMuzzle.position.set(0, 0.04, -0.76);
+    const rSight = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.009, 8, 18), darkMetal);
+    rSight.position.set(0, 0.125, -0.28);
+    const rRearSight = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, 0.045), camoMat);
+    rRearSight.position.set(0, 0.115, 0.26);
+    const rStock = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.22), darkMetal);
+    rStock.position.set(0, -0.02, 0.45);
+    rifleGroup.add(rBody, rStripe, rBarrel, rMuzzle, rSight, rRearSight, rStock);
 
     const pistolGroup = new THREE.Group();
-    const pSlide = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.38), tealMat);
-    const pGrip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.1), gloveMat);
-    pGrip.position.set(0, -0.12, 0.1);
+    const pSlide = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.11, 0.42), tealMat);
+    const pBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.12, 10), neonCyan);
+    pBarrel.rotation.x = Math.PI / 2;
+    pBarrel.position.set(0, 0.01, -0.25);
+    const pGrip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.19, 0.1), gloveMat);
+    pGrip.position.set(0, -0.13, 0.11);
     pGrip.rotation.x = 0.3;
-    pistolGroup.add(pSlide, pGrip);
+    pistolGroup.add(pSlide, pBarrel, pGrip);
     pistolGroup.visible = false;
 
     const rightHand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.13, 0.18), gloveMat);
@@ -182,16 +260,19 @@
     leftArm.position.set(-0.22, -0.16, -0.05);
     const leftGlove = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.14), gloveMat);
     leftGlove.position.set(-0.08, -0.06, -0.22);
+    const muzzleFlash = new THREE.PointLight(0x38bdf8, 0, 4);
+    muzzleFlash.position.set(0, 0.06, -0.9);
 
     const magMesh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.08), neonCyan);
     magMesh.position.set(0, -0.14, -0.04);
     magMesh.visible = false;
 
-    viewRig.add(rifleGroup, pistolGroup, rightHand, leftArm, leftGlove, magMesh);
+    viewRig.add(rifleGroup, pistolGroup, rightHand, leftArm, leftGlove, magMesh, muzzleFlash);
     viewRig.position.set(0.32, -0.25, -0.55);
     camera.add(viewRig);
     scene.add(camera);
 
+    // Optional GLB overrides
     let customDroneTemplate = null;
     const gltfLoader = new THREE.GLTFLoader();
     gltfLoader.load("./models/blaster.glb", (gltf) => {
@@ -201,21 +282,21 @@
       rifleGroup.clear();
       rifleGroup.add(customGun);
     }, undefined, () => {});
-
     gltfLoader.load("./models/drone.glb", (gltf) => {
       customDroneTemplate = gltf.scene;
-      customDroneTemplate.scale.set(0.4, 0.4, 0.4);
+      customDroneTemplate.scale.set(0.55, 0.55, 0.55);
     }, undefined, () => {});
 
     const ammoBars = document.getElementById("ammoBars");
     for (let i = 0; i < 14; i++) ammoBars.appendChild(document.createElement("span"));
 
     const WEAPONS = {
-      rifle: { label: "RIFLE", max: 30, dmg: 22, cooldown: 130 },
-      pistol: { label: "PISTOL", max: 17, dmg: 34, cooldown: 210 }
+      rifle: { label: "RIFLE", max: 30, dmg: 26, cooldown: 125 },
+      pistol: { label: "PISTOL", max: 17, dmg: 38, cooldown: 200 }
     };
-    let weaponKey = "rifle", ammo = 30, hp = 500, wave = 1, paused = false, isAiming = false;
+    let weaponKey = "rifle", ammo = 30, hp = 500, score = 0, wave = 1, paused = false, isAiming = false;
     let reloading = 0, recoil = 0, lastShot = 0, yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0;
+    let gyroEnabled = true, gyroReady = false, baseAlpha = null, baseBeta = null;
     const enemies = [], beams = [];
 
     function syncHud() {
@@ -223,60 +304,63 @@
       document.getElementById("ammoText").textContent = `${ammo}/${max}`;
       document.getElementById("hpLabel").textContent = Math.max(0, Math.ceil(hp));
       document.getElementById("hpFill").style.height = `${Math.max(0, (hp / 500) * 100)}%`;
-      document.getElementById("wavePill").textContent = `WAVE ${wave}`;
+      document.getElementById("wavePill").textContent = `WAVE ${wave} • ${score}`;
       document.getElementById("weaponBtn").textContent = weaponKey === "rifle" ? "PISTOL" : "RIFLE";
       const activeBars = Math.round((ammo / max) * 14);
       [...ammoBars.children].forEach((el, idx) => el.classList.toggle("off", idx >= 14 - activeBars));
-      const callout = document.getElementById("callout");
-      if (ammo === 0) { callout.textContent = "LOW CHARGE"; callout.classList.remove("hidden"); }
-      else callout.classList.add("hidden");
+      document.getElementById("callout").classList.toggle("hidden", ammo > 0);
     }
 
-    function makeDrone() {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 6.5 + Math.random() * 2.5;
-      const yBase = -0.2 + Math.random() * 1.4;
+    function makeDrone(index = 0) {
+      // First drones spawn in front arc so they are immediately visible on camera
+      const angle = index < 3 ? (index - 1) * 0.45 : Math.random() * Math.PI * 2;
+      const dist = 5.5 + Math.random() * 2.2;
+      const yBase = -0.15 + Math.random() * 1.3;
+
       if (customDroneTemplate) {
         const g = customDroneTemplate.clone(true);
-        g.userData = { isBoss: false, hp: 70 + wave * 15, angle, dist, yBase, rotors: [], shotTimer: 160 };
+        g.userData = { isBoss: false, hp: 70 + wave * 15, angle, dist, yBase, rotors: [], shotTimer: 180 };
         return g;
       }
+
       const g = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.24, 0.9), darkMetal);
-      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.12, 14), redEye);
-      eye.rotation.x = Math.PI / 2;
-      eye.position.set(0, 0, 0.48);
-      g.add(body, eye);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.34, 1.1), darkMetal);
+      const glowRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.055, 8, 24), redEye);
+      glowRing.rotation.x = Math.PI / 2;
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 14), redEye);
+      eye.position.set(0, 0, 0.58);
+      g.add(body, glowRing, eye);
+
       const rotors = [];
-      for (const [x, z] of [[-0.65, -0.55], [0.65, -0.55], [-0.65, 0.55], [0.65, 0.55]]) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.04, 8, 18), darkMetal);
+      for (const [x, z] of [[-0.78, -0.65], [0.78, -0.65], [-0.78, 0.65], [0.78, 0.65]]) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 8, 18), neonCyan);
         ring.rotation.x = Math.PI / 2;
-        ring.position.set(x, 0.08, z);
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.02, 0.05), neonCyan);
-        blade.position.set(x, 0.1, z);
+        ring.position.set(x, 0.12, z);
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.03, 0.06), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        blade.position.set(x, 0.15, z);
         g.add(ring, blade);
         rotors.push(blade);
       }
-      g.userData = { isBoss: false, hp: 70 + wave * 15, angle, dist, yBase, rotors, shotTimer: 160 };
+      g.userData = { isBoss: false, hp: 70 + wave * 15, angle, dist, yBase, rotors, shotTimer: 180 };
       return g;
     }
 
     function makeHydraBoss() {
       const g = new THREE.Group();
-      const core = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.2), darkMetal);
-      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 16), redEye);
+      const core = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.8, 1.4), darkMetal);
+      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 16), redEye);
       eye.rotation.x = Math.PI / 2;
-      eye.position.set(0, 0, 0.62);
+      eye.position.set(0, 0, 0.72);
       g.add(core, eye);
       const pods = [];
-      for (const [x, y] of [[-0.45, 0.45], [0.45, 0.45], [-0.45, -0.45], [0.45, -0.45]]) {
-        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 12), neonCyan);
+      for (const [x, y] of [[-0.55, 0.55], [0.55, 0.55], [-0.55, -0.55], [0.55, -0.55]]) {
+        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.24, 12), neonCyan);
         p.rotation.x = Math.PI / 2;
-        p.position.set(x, y, 0.58);
+        p.position.set(x, y, 0.68);
         g.add(p);
         pods.push(p);
       }
-      g.userData = { isBoss: true, hp: 450, maxHp: 450, angle: 0.4, dist: 7.5, yBase: 0.4, pods, shotTimer: 120 };
+      g.userData = { isBoss: true, hp: 450, maxHp: 450, angle: 0.25, dist: 7.5, yBase: 0.35, pods, shotTimer: 130 };
       return g;
     }
 
@@ -287,9 +371,9 @@
         scene.add(boss);
         enemies.push(boss);
       }
-      const count = n === 5 ? 2 : Math.min(5, 1 + n);
+      const count = n === 5 ? 2 : Math.min(5, 2 + n);
       for (let i = 0; i < count; i++) {
-        const d = makeDrone();
+        const d = makeDrone(i);
         scene.add(d);
         enemies.push(d);
       }
@@ -301,6 +385,7 @@
       pistolGroup.visible = weaponKey === "pistol";
       ammo = WEAPONS[weaponKey].max;
       reloading = 0;
+      sfxReload();
       syncHud();
     }
 
@@ -308,6 +393,7 @@
       if (reloading > 0 || ammo === WEAPONS[weaponKey].max) return;
       reloading = 0.01;
       magMesh.visible = true;
+      sfxReload();
     }
 
     const raycaster = new THREE.Raycaster();
@@ -318,34 +404,51 @@
       if (now - lastShot < w.cooldown) return;
       lastShot = now;
       if (ammo <= 0) { syncHud(); return; }
+
       ammo--;
-      recoil = 0.14;
+      recoil = 0.16;
+      muzzleFlash.intensity = 4.5;
+      sfxLaser(weaponKey === "pistol");
       syncHud();
 
       raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-      const hits = raycaster.intersectObjects(enemies.flatMap(e => e.children), false);
-      const start = new THREE.Vector3(0, 0.04, -0.75).applyMatrix4(viewRig.matrixWorld);
-      const end = hits.length ? hits[0].point : raycaster.ray.origin.clone().add(raycaster.ray.direction.clone().multiplyScalar(25));
-      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: weaponKey === "rifle" ? 0x38bdf8 : 0x5eead4 }));
+      const targets = enemies.flatMap(e => {
+        const arr = [];
+        e.traverse(child => { if (child.isMesh) arr.push(child); });
+        return arr;
+      });
+      const hits = raycaster.intersectObjects(targets, false);
+
+      const start = new THREE.Vector3(0, 0.04, -0.78).applyMatrix4(viewRig.matrixWorld);
+      const end = hits.length ? hits[0].point : raycaster.ray.origin.clone().add(raycaster.ray.direction.clone().multiplyScalar(28));
+      const line = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([start, end]),
+        new THREE.LineBasicMaterial({ color: weaponKey === "rifle" ? 0x38bdf8 : 0x5eead4 })
+      );
       scene.add(line);
-      beams.push({ line, life: 4 });
+      beams.push({ line, life: 5 });
 
       if (hits.length) {
         let obj = hits[0].object;
         while (obj.parent && !enemies.includes(obj)) obj = obj.parent;
         if (enemies.includes(obj)) {
           obj.userData.hp -= w.dmg;
-          const hm = document.getElementById("hitMarker");
-          hm.classList.add("show");
-          setTimeout(() => hm.classList.remove("show"), 110);
+          const hm = document.getElementById("reticle");
+          hm.classList.add("hit");
+          setTimeout(() => hm.classList.remove("hit"), 120);
+
           if (obj.userData.isBoss) {
             document.getElementById("bossBar").style.width = `${Math.max(0, (obj.userData.hp / obj.userData.maxHp) * 100)}%`;
           }
-          if (obj.userData.hp <= 0) {
+          const destroyed = obj.userData.hp <= 0;
+          sfxHit(destroyed);
+          if (destroyed) {
+            score += obj.userData.isBoss ? 500 : 100;
             scene.remove(obj);
             enemies.splice(enemies.indexOf(obj), 1);
             if (enemies.length === 0) { wave = wave >= 5 ? 1 : wave + 1; spawnWave(wave); }
           }
+          syncHud();
         }
       }
     }
@@ -358,17 +461,22 @@
     document.getElementById("tagBtn").onclick = fire;
     document.getElementById("reloadBtn").onclick = reload;
     document.getElementById("weaponBtn").onclick = () => switchWeapon();
+    document.getElementById("gyroBtn").onclick = () => {
+      gyroEnabled = !gyroEnabled;
+      baseAlpha = null; baseBeta = null;
+      document.getElementById("gyroBtn").textContent = gyroEnabled ? "GYRO: ON" : "GYRO: OFF";
+    };
     document.getElementById("pauseBtn").onclick = () => {
       paused = !paused;
       document.getElementById("pauseBtn").textContent = paused ? "▶" : "❚❚";
     };
 
-    let dragging = false, lx = 0, ly = 0, baseAlpha = null, baseBeta = null;
+    let dragging = false, lx = 0, ly = 0;
     canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
     window.addEventListener("pointerup", () => dragging = false);
     window.addEventListener("pointermove", e => {
       if (!dragging || paused) return;
-      targetYaw -= (e.clientX - lx) * 0.006;
+      targetYaw -= (e.clientX - lx) * 0.0065;
       targetPitch = Math.max(-0.65, Math.min(0.65, targetPitch - (e.clientY - ly) * 0.005));
       lx = e.clientX; ly = e.clientY;
     });
@@ -383,7 +491,22 @@
     });
     window.addEventListener("keyup", e => { keys[e.code] = false; });
 
+    function attachGyro() {
+      if (gyroReady) return;
+      gyroReady = true;
+      window.addEventListener("deviceorientation", e => {
+        if (!gyroEnabled || paused || e.alpha == null || e.beta == null) return;
+        if (baseAlpha == null) { baseAlpha = e.alpha; baseBeta = e.beta; }
+        let dAlpha = e.alpha - baseAlpha;
+        if (dAlpha > 180) dAlpha -= 360;
+        if (dAlpha < -180) dAlpha += 360;
+        targetYaw = -(dAlpha * Math.PI) / 180 * 1.4;
+        targetPitch = Math.max(-0.65, Math.min(0.65, ((e.beta - baseBeta) * Math.PI) / 220));
+      });
+    }
+
     document.getElementById("startBtn").onclick = async () => {
+      ensureAudio();
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
         document.getElementById("cam").srcObject = stream;
@@ -391,12 +514,7 @@
       if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
         try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
       }
-      window.addEventListener("deviceorientation", e => {
-        if (e.alpha == null || e.beta == null || paused) return;
-        if (baseAlpha == null) { baseAlpha = e.alpha; baseBeta = e.beta; }
-        targetYaw = -((e.alpha - baseAlpha) * Math.PI) / 180;
-        targetPitch = Math.max(-0.65, Math.min(0.65, ((e.beta - baseBeta) * Math.PI) / 260));
-      });
+      attachGyro();
       document.getElementById("overlay").classList.add("hidden");
       spawnWave(1);
       syncHud();
@@ -430,19 +548,20 @@
       requestAnimationFrame(loop);
       if (paused) { renderer.render(scene, camera); return; }
 
-      if (keys["ArrowLeft"] || keys["KeyA"]) targetYaw += 0.04;
-      if (keys["ArrowRight"] || keys["KeyD"]) targetYaw -= 0.04;
+      if (keys["ArrowLeft"] || keys["KeyA"]) targetYaw += 0.045;
+      if (keys["ArrowRight"] || keys["KeyD"]) targetYaw -= 0.045;
       if (keys["ArrowUp"] || keys["KeyW"]) targetPitch = Math.min(0.65, targetPitch + 0.03);
       if (keys["ArrowDown"] || keys["KeyS"]) targetPitch = Math.max(-0.65, targetPitch - 0.03);
 
       const prevYaw = yaw, prevPitch = pitch;
-      yaw += (targetYaw - yaw) * 0.16;
-      pitch += (targetPitch - pitch) * 0.16;
+      yaw += (targetYaw - yaw) * 0.18;
+      pitch += (targetPitch - pitch) * 0.18;
       camera.rotation.order = "YXZ";
       camera.rotation.y = yaw;
       camera.rotation.x = pitch;
 
       recoil *= 0.72;
+      muzzleFlash.intensity *= 0.6;
       const aimX = isAiming ? 0 : 0.32;
       const aimY = isAiming ? -0.14 : -0.25;
       const aimZ = isAiming ? -0.36 : -0.55;
@@ -451,15 +570,12 @@
         viewRig.rotation.z = Math.sin(reloading * Math.PI) * 0.45;
         magMesh.position.y = -0.14 - Math.sin(reloading * Math.PI) * 0.25;
         if (reloading >= 1) {
-          reloading = 0;
-          viewRig.rotation.z = 0;
-          magMesh.visible = false;
-          ammo = WEAPONS[weaponKey].max;
-          syncHud();
+          reloading = 0; viewRig.rotation.z = 0; magMesh.visible = false;
+          ammo = WEAPONS[weaponKey].max; syncHud();
         }
       }
-      viewRig.position.x += (aimX + (prevYaw - yaw) * 1.2 - viewRig.position.x) * 0.25;
-      viewRig.position.y += (aimY + (prevPitch - pitch) * 0.9 - viewRig.position.y) * 0.25;
+      viewRig.position.x += (aimX + (prevYaw - yaw) * 1.25 - viewRig.position.x) * 0.25;
+      viewRig.position.y += (aimY + (prevPitch - pitch) * 0.95 - viewRig.position.y) * 0.25;
       viewRig.position.z = aimZ + recoil;
 
       for (let i = beams.length - 1; i >= 0; i--) {
@@ -467,7 +583,7 @@
       }
 
       for (const e of enemies) {
-        e.userData.angle += e.userData.isBoss ? 0.008 : 0.013;
+        e.userData.angle += e.userData.isBoss ? 0.007 : 0.011;
         e.position.set(
           Math.cos(e.userData.angle) * e.userData.dist,
           e.userData.yBase + Math.sin(performance.now() * 0.002 + e.userData.angle) * 0.35,
@@ -476,8 +592,9 @@
         e.lookAt(camera.position);
         if (e.userData.rotors) e.userData.rotors.forEach(r => (r.rotation.y += 0.55));
         if (--e.userData.shotTimer <= 0) {
-          e.userData.shotTimer = e.userData.isBoss ? 95 : 190;
+          e.userData.shotTimer = e.userData.isBoss ? 105 : 210;
           hp = Math.max(0, hp - (e.userData.isBoss ? 14 : 6));
+          sfxDamage();
           const vig = document.getElementById("vignette");
           vig.style.opacity = "1";
           setTimeout(() => (vig.style.opacity = "0"), 220);
