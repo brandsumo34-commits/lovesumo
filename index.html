@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Light Wars Web AR</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body { background: #050914; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; height: 100vh; width: 100vw; }
+    #cam, #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #gameCanvas { z-index: 2; }
+
+    #vignette {
+      position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle, transparent 48%, rgba(220, 38, 38, 0.72) 100%);
+      transition: opacity 0.2s ease;
+    }
+    #hitMarker {
+      position: fixed; left: 50%; top: 50%; z-index: 4; width: 42px; height: 42px;
+      transform: translate(-50%, -50%) scale(0.7); border: 2px solid #38bdf8; border-radius: 50%;
+      opacity: 0; pointer-events: none; transition: 0.1s;
+    }
+    #hitMarker.show { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+
+    #pauseBtn {
+      position: fixed; left: 16px; top: 14px; z-index: 6; width: 42px; height: 42px;
+      border-radius: 50%; border: 2px solid rgba(255,255,255,0.75);
+      background: rgba(15,23,42,0.55); color: #fff; font-weight: 800; cursor: pointer;
+    }
+    #wavePill {
+      position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 5;
+      background: rgba(15,23,42,0.82); border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 16px; border-radius: 8px; font-weight: 900; letter-spacing: 1px;
+    }
+    #bossWrap {
+      position: fixed; left: 50%; top: 52px; transform: translateX(-50%); z-index: 5;
+      width: min(320px, 56vw); text-align: center; pointer-events: none;
+    }
+    #bossLabel { font-size: 12px; font-weight: 900; letter-spacing: 1.5px; color: #f87171; }
+    #bossBarBg { height: 10px; background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; overflow: hidden; margin-top: 3px; }
+    #bossBar { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #f97316); }
+
+    #hpLabel { position: fixed; left: 16px; top: 68px; z-index: 5; font-weight: 800; font-size: 13px; text-shadow: 0 2px 6px #000; }
+    #hpTrack { position: fixed; left: 22px; top: 92px; z-index: 5; width: 8px; height: 190px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
+    #hpFill { position: absolute; bottom: 0; width: 100%; height: 100%; background: #f8fafc; }
+
+    #ammoHud { position: fixed; right: 16px; top: 14px; z-index: 5; display: flex; align-items: center; gap: 8px; font-weight: 900; text-shadow: 0 2px 6px #000; }
+    #ammoBars { display: flex; flex-direction: column; gap: 2px; }
+    #ammoBars span { width: 10px; height: 4px; background: #f8fafc; border-radius: 1px; }
+    #ammoBars span.off { background: rgba(255,255,255,0.2); }
+    #weaponBtn {
+      position: fixed; right: 14px; top: 56px; z-index: 6; width: 64px; height: 46px;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(15,23,42,0.55); color: #5eead4; font-weight: 900; font-size: 11px; cursor: pointer;
+    }
+
+    #callout {
+      position: fixed; left: 50%; top: 92px; transform: translateX(-50%); z-index: 5;
+      background: rgba(15,23,42,0.72); padding: 4px 12px; border-radius: 6px;
+      font-weight: 800; font-size: 12px; letter-spacing: 1px; pointer-events: none;
+    }
+    #arrowLayer { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+    .dir-tri {
+      position: fixed; width: 0; height: 0;
+      border-left: 11px solid transparent; border-right: 11px solid transparent;
+      border-bottom: 20px solid #ef4444; filter: drop-shadow(0 0 6px rgba(239,68,68,0.9));
+    }
+
+    .circle-btn {
+      position: fixed; z-index: 6; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.8); background: rgba(15,23,42,0.38);
+      color: #fff; font-weight: 800; cursor: pointer; backdrop-filter: blur(4px);
+    }
+    .circle-btn:active { transform: scale(0.93); }
+    #aimBtn { left: 26px; bottom: 48px; width: 78px; height: 78px; font-size: 14px; }
+    #tagBtn { right: 24px; bottom: 38px; width: 92px; height: 92px; font-size: 16px; border-color: rgba(255,255,255,0.92); }
+    #reloadBtn { right: 36px; bottom: 144px; width: 58px; height: 58px; font-size: 22px; }
+
+    #overlay {
+      position: fixed; inset: 0; z-index: 10; background: rgba(2,6,23,0.92);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center;
+    }
+    #startBtn { padding: 14px 30px; border: 0; border-radius: 999px; background: #0ea5e9; color: #050914; font-weight: 900; font-size: 16px; cursor: pointer; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="gameCanvas"></canvas>
+  <div id="vignette"></div>
+  <div id="hitMarker"></div>
+  <div id="arrowLayer"></div>
+
+  <button id="pauseBtn">❚❚</button>
+  <div id="wavePill">WAVE 1</div>
+  <div id="bossWrap" class="hidden">
+    <div id="bossLabel">HYDRA</div>
+    <div id="bossBarBg"><div id="bossBar"></div></div>
+  </div>
+  <div id="hpLabel">500</div>
+  <div id="hpTrack"><div id="hpFill"></div></div>
+
+  <div id="ammoHud">
+    <span id="ammoText">30/30</span>
+    <div id="ammoBars"></div>
+  </div>
+  <button id="weaponBtn">PISTOL</button>
+  <div id="callout" class="hidden">LOW CHARGE</div>
+
+  <button id="aimBtn" class="circle-btn">AIM</button>
+  <button id="reloadBtn" class="circle-btn">↻</button>
+  <button id="tagBtn" class="circle-btn">TAG</button>
+
+  <div id="overlay">
+    <h2>LIGHT WARS WEB AR</h2>
+    <p style="max-width:340px;color:#cbd5e1;font-size:14px;">
+      Phone gyro ya laptop drag / A-D se turn karein • AIM (zoom) • TAG / Space • R (reload) • 1/2 (Pistol/Rifle).
+    </p>
+    <button id="startBtn">START</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const canvas = document.getElementById("gameCanvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 140);
+    scene.add(new THREE.AmbientLight(0xe2e8f0, 1.25));
+    const dirLight = new THREE.DirectionalLight(0x7dd3fc, 1.8);
+    dirLight.position.set(3, 7, 5);
+    scene.add(dirLight);
+
+    const gloveMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.72, metalness: 0.25 });
+    const armMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.65 });
+    const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.75 });
+    const tealMat = new THREE.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.35, metalness: 0.4 });
+    const camoMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b8, roughness: 0.55 });
+    const neonCyan = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.5 });
+    const redEye = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 1.6 });
+
+    const viewRig = new THREE.Group();
+    const rifleGroup = new THREE.Group();
+    const rBody = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.15, 0.72), camoMat);
+    const rStripe = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.03, 0.62), neonCyan);
+    rStripe.position.set(0, 0.04, -0.02);
+    const rBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.35, 10), darkMetal);
+    rBarrel.rotation.x = Math.PI / 2;
+    rBarrel.position.set(0, 0.04, -0.52);
+    const rSight = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.008, 8, 16), darkMetal);
+    rSight.position.set(0, 0.12, -0.25);
+    const rRearSight = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, 0.04), camoMat);
+    rRearSight.position.set(0, 0.11, 0.25);
+    rifleGroup.add(rBody, rStripe, rBarrel, rSight, rRearSight);
+
+    const pistolGroup = new THREE.Group();
+    const pSlide = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.38), tealMat);
+    const pGrip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.1), gloveMat);
+    pGrip.position.set(0, -0.12, 0.1);
+    pGrip.rotation.x = 0.3;
+    pistolGroup.add(pSlide, pGrip);
+    pistolGroup.visible = false;
+
+    const rightHand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.13, 0.18), gloveMat);
+    rightHand.position.set(0.02, -0.09, 0.18);
+    const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 0.55, 10), armMat);
+    leftArm.rotation.x = Math.PI / 2.3;
+    leftArm.rotation.z = -0.35;
+    leftArm.position.set(-0.22, -0.16, -0.05);
+    const leftGlove = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.14), gloveMat);
+    leftGlove.position.set(-0.08, -0.06, -0.22);
+
+    const magMesh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.08), neonCyan);
+    magMesh.position.set(0, -0.14, -0.04);
+    magMesh.visible = false;
+
+    viewRig.add(rifleGroup, pistolGroup, rightHand, leftArm, leftGlove, magMesh);
+    viewRig.position.set(0.32, -0.25, -0.55);
+    camera.add(viewRig);
+    scene.add(camera);
+
+    let customDroneTemplate = null;
+    const gltfLoader = new THREE.GLTFLoader();
+    gltfLoader.load("./models/blaster.glb", (gltf) => {
+      const customGun = gltf.scene;
+      customGun.scale.set(0.5, 0.5, 0.5);
+      customGun.rotation.y = Math.PI;
+      rifleGroup.clear();
+      rifleGroup.add(customGun);
+    }, undefined, () => {});
+
+    gltfLoader.load("./models/drone.glb", (gltf) => {
+      customDroneTemplate = gltf.scene;
+      customDroneTemplate.scale.set(0.4, 0.4, 0.4);
+    }, undefined, () => {});
+
+    const ammoBars = document.getElementById("ammoBars");
+    for (let i = 0; i < 14; i++) ammoBars.appendChild(document.createElement("span"));
+
+    const WEAPONS = {
+      rifle: { label: "RIFLE", max: 30, dmg: 22, cooldown: 130 },
+      pistol: { label: "PISTOL", max: 17, dmg: 34, cooldown: 210 }
+    };
+    let weaponKey = "rifle", ammo = 30, hp = 500, wave = 1, paused = false, isAiming = false;
+    let reloading = 0, recoil = 0, lastShot = 0, yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0;
+    const enemies = [], beams = [];
+
+    function syncHud() {
+      const max = WEAPONS[weaponKey].max;
+      document.getElementById("ammoText").textContent = `${ammo}/${max}`;
+      document.getElementById("hpLabel").textContent = Math.max(0, Math.ceil(hp));
+      document.getElementById("hpFill").style.height = `${Math.max(0, (hp / 500) * 100)}%`;
+      document.getElementById("wavePill").textContent = `WAVE ${wave}`;
+      document.getElementById("weaponBtn").textContent = weaponKey === "rifle" ? "PISTOL" : "RIFLE";
+      const activeBars = Math.round((ammo / max) * 14);
+      [...ammoBars.children].forEach((el, idx) => el.classList.toggle("off", idx >= 14 - activeBars));
+      const callout = document.getElementById("callout");
+      if (ammo === 0) { callout.textContent = "LOW CHARGE"; callout.classList.remove("hidden"); }
+      else callout.classList.add("hidden");
+    }
+
+    function makeDrone() {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 6.5 + Math.random() * 2.5;
+      const yBase = -0.2 + Math.random() * 1.4;
+      if (customDroneTemplate) {
+        const g = customDroneTemplate.clone(true);
+        g.userData = { isBoss: false, hp: 70 + wave * 15, angle, dist, yBase, rotors: [], shotTimer: 160 };
+        return g;
+      }
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.24, 0.9), darkMetal);
+      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.12, 14), redEye);
+      eye.rotation.x = Math.PI / 2;
+      eye.position.set(0, 0, 0.48);
+      g.add(body, eye);
+      const rotors = [];
+      for (const [x, z] of [[-0.65, -0.55], [0.65, -0.55], [-0.65, 0.55], [0.65, 0.55]]) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.04, 8, 18), darkMetal);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.set(x, 0.08, z);
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.02, 0.05), neonCyan);
+        blade.position.set(x, 0.1, z);
+        g.add(ring, blade);
+        rotors.push(blade);
+      }
+      g.userData = { isBoss: false, hp: 70 + wave * 15, angle, dist, yBase, rotors, shotTimer: 160 };
+      return g;
+    }
+
+    function makeHydraBoss() {
+      const g = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.2), darkMetal);
+      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 16), redEye);
+      eye.rotation.x = Math.PI / 2;
+      eye.position.set(0, 0, 0.62);
+      g.add(core, eye);
+      const pods = [];
+      for (const [x, y] of [[-0.45, 0.45], [0.45, 0.45], [-0.45, -0.45], [0.45, -0.45]]) {
+        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 12), neonCyan);
+        p.rotation.x = Math.PI / 2;
+        p.position.set(x, y, 0.58);
+        g.add(p);
+        pods.push(p);
+      }
+      g.userData = { isBoss: true, hp: 450, maxHp: 450, angle: 0.4, dist: 7.5, yBase: 0.4, pods, shotTimer: 120 };
+      return g;
+    }
+
+    function spawnWave(n) {
+      document.getElementById("bossWrap").classList.toggle("hidden", n !== 5);
+      if (n === 5) {
+        const boss = makeHydraBoss();
+        scene.add(boss);
+        enemies.push(boss);
+      }
+      const count = n === 5 ? 2 : Math.min(5, 1 + n);
+      for (let i = 0; i < count; i++) {
+        const d = makeDrone();
+        scene.add(d);
+        enemies.push(d);
+      }
+    }
+
+    function switchWeapon(key) {
+      weaponKey = key || (weaponKey === "rifle" ? "pistol" : "rifle");
+      rifleGroup.visible = weaponKey === "rifle";
+      pistolGroup.visible = weaponKey === "pistol";
+      ammo = WEAPONS[weaponKey].max;
+      reloading = 0;
+      syncHud();
+    }
+
+    function reload() {
+      if (reloading > 0 || ammo === WEAPONS[weaponKey].max) return;
+      reloading = 0.01;
+      magMesh.visible = true;
+    }
+
+    const raycaster = new THREE.Raycaster();
+    function fire() {
+      if (paused || reloading > 0) return;
+      const now = performance.now();
+      const w = WEAPONS[weaponKey];
+      if (now - lastShot < w.cooldown) return;
+      lastShot = now;
+      if (ammo <= 0) { syncHud(); return; }
+      ammo--;
+      recoil = 0.14;
+      syncHud();
+
+      raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+      const hits = raycaster.intersectObjects(enemies.flatMap(e => e.children), false);
+      const start = new THREE.Vector3(0, 0.04, -0.75).applyMatrix4(viewRig.matrixWorld);
+      const end = hits.length ? hits[0].point : raycaster.ray.origin.clone().add(raycaster.ray.direction.clone().multiplyScalar(25));
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: weaponKey === "rifle" ? 0x38bdf8 : 0x5eead4 }));
+      scene.add(line);
+      beams.push({ line, life: 4 });
+
+      if (hits.length) {
+        let obj = hits[0].object;
+        while (obj.parent && !enemies.includes(obj)) obj = obj.parent;
+        if (enemies.includes(obj)) {
+          obj.userData.hp -= w.dmg;
+          const hm = document.getElementById("hitMarker");
+          hm.classList.add("show");
+          setTimeout(() => hm.classList.remove("show"), 110);
+          if (obj.userData.isBoss) {
+            document.getElementById("bossBar").style.width = `${Math.max(0, (obj.userData.hp / obj.userData.maxHp) * 100)}%`;
+          }
+          if (obj.userData.hp <= 0) {
+            scene.remove(obj);
+            enemies.splice(enemies.indexOf(obj), 1);
+            if (enemies.length === 0) { wave = wave >= 5 ? 1 : wave + 1; spawnWave(wave); }
+          }
+        }
+      }
+    }
+
+    document.getElementById("aimBtn").onclick = () => {
+      isAiming = !isAiming;
+      camera.fov = isAiming ? 42 : 65;
+      camera.updateProjectionMatrix();
+    };
+    document.getElementById("tagBtn").onclick = fire;
+    document.getElementById("reloadBtn").onclick = reload;
+    document.getElementById("weaponBtn").onclick = () => switchWeapon();
+    document.getElementById("pauseBtn").onclick = () => {
+      paused = !paused;
+      document.getElementById("pauseBtn").textContent = paused ? "▶" : "❚❚";
+    };
+
+    let dragging = false, lx = 0, ly = 0, baseAlpha = null, baseBeta = null;
+    canvas.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener("pointerup", () => dragging = false);
+    window.addEventListener("pointermove", e => {
+      if (!dragging || paused) return;
+      targetYaw -= (e.clientX - lx) * 0.006;
+      targetPitch = Math.max(-0.65, Math.min(0.65, targetPitch - (e.clientY - ly) * 0.005));
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    const keys = {};
+    window.addEventListener("keydown", e => {
+      keys[e.code] = true;
+      if (e.code === "Space") { e.preventDefault(); fire(); }
+      if (e.key.toLowerCase() === "r") reload();
+      if (e.key === "1") switchWeapon("pistol");
+      if (e.key === "2") switchWeapon("rifle");
+    });
+    window.addEventListener("keyup", e => { keys[e.code] = false; });
+
+    document.getElementById("startBtn").onclick = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        document.getElementById("cam").srcObject = stream;
+      } catch (_) {}
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
+      }
+      window.addEventListener("deviceorientation", e => {
+        if (e.alpha == null || e.beta == null || paused) return;
+        if (baseAlpha == null) { baseAlpha = e.alpha; baseBeta = e.beta; }
+        targetYaw = -((e.alpha - baseAlpha) * Math.PI) / 180;
+        targetPitch = Math.max(-0.65, Math.min(0.65, ((e.beta - baseBeta) * Math.PI) / 260));
+      });
+      document.getElementById("overlay").classList.add("hidden");
+      spawnWave(1);
+      syncHud();
+    };
+
+    window.addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    const arrowLayer = document.getElementById("arrowLayer");
+    function updateArrows() {
+      arrowLayer.innerHTML = "";
+      for (const e of enemies) {
+        const p = e.position.clone().project(camera);
+        if (p.z < 1 && Math.abs(p.x) <= 0.88 && Math.abs(p.y) <= 0.82) continue;
+        const ang = Math.atan2(p.y * (p.z > 1 ? -1 : 1), p.x * (p.z > 1 ? -1 : 1));
+        const x = innerWidth / 2 + Math.cos(ang) * (innerWidth * 0.36);
+        const y = innerHeight / 2 - Math.sin(ang) * (innerHeight * 0.32);
+        const tri = document.createElement("div");
+        tri.className = "dir-tri";
+        tri.style.left = `${x}px`;
+        tri.style.top = `${y}px`;
+        tri.style.transform = `translate(-50%,-50%) rotate(${90 - (ang * 180) / Math.PI}deg)`;
+        arrowLayer.appendChild(tri);
+      }
+    }
+
+    function loop() {
+      requestAnimationFrame(loop);
+      if (paused) { renderer.render(scene, camera); return; }
+
+      if (keys["ArrowLeft"] || keys["KeyA"]) targetYaw += 0.04;
+      if (keys["ArrowRight"] || keys["KeyD"]) targetYaw -= 0.04;
+      if (keys["ArrowUp"] || keys["KeyW"]) targetPitch = Math.min(0.65, targetPitch + 0.03);
+      if (keys["ArrowDown"] || keys["KeyS"]) targetPitch = Math.max(-0.65, targetPitch - 0.03);
+
+      const prevYaw = yaw, prevPitch = pitch;
+      yaw += (targetYaw - yaw) * 0.16;
+      pitch += (targetPitch - pitch) * 0.16;
+      camera.rotation.order = "YXZ";
+      camera.rotation.y = yaw;
+      camera.rotation.x = pitch;
+
+      recoil *= 0.72;
+      const aimX = isAiming ? 0 : 0.32;
+      const aimY = isAiming ? -0.14 : -0.25;
+      const aimZ = isAiming ? -0.36 : -0.55;
+      if (reloading > 0) {
+        reloading += 0.035;
+        viewRig.rotation.z = Math.sin(reloading * Math.PI) * 0.45;
+        magMesh.position.y = -0.14 - Math.sin(reloading * Math.PI) * 0.25;
+        if (reloading >= 1) {
+          reloading = 0;
+          viewRig.rotation.z = 0;
+          magMesh.visible = false;
+          ammo = WEAPONS[weaponKey].max;
+          syncHud();
+        }
+      }
+      viewRig.position.x += (aimX + (prevYaw - yaw) * 1.2 - viewRig.position.x) * 0.25;
+      viewRig.position.y += (aimY + (prevPitch - pitch) * 0.9 - viewRig.position.y) * 0.25;
+      viewRig.position.z = aimZ + recoil;
+
+      for (let i = beams.length - 1; i >= 0; i--) {
+        if (--beams[i].life <= 0) { scene.remove(beams[i].line); beams.splice(i, 1); }
+      }
+
+      for (const e of enemies) {
+        e.userData.angle += e.userData.isBoss ? 0.008 : 0.013;
+        e.position.set(
+          Math.cos(e.userData.angle) * e.userData.dist,
+          e.userData.yBase + Math.sin(performance.now() * 0.002 + e.userData.angle) * 0.35,
+          Math.sin(e.userData.angle) * e.userData.dist
+        );
+        e.lookAt(camera.position);
+        if (e.userData.rotors) e.userData.rotors.forEach(r => (r.rotation.y += 0.55));
+        if (--e.userData.shotTimer <= 0) {
+          e.userData.shotTimer = e.userData.isBoss ? 95 : 190;
+          hp = Math.max(0, hp - (e.userData.isBoss ? 14 : 6));
+          const vig = document.getElementById("vignette");
+          vig.style.opacity = "1";
+          setTimeout(() => (vig.style.opacity = "0"), 220);
+          syncHud();
+        }
+      }
+
+      updateArrows();
+      renderer.render(scene, camera);
+    }
+    loop();
+  </script>
+</body>
+</html>
