@@ -56,15 +56,16 @@
     #ammoBars { display: flex; flex-direction: column; gap: 2px; }
     #ammoBars span { width: 10px; height: 4px; background: #f8fafc; border-radius: 1px; }
     #ammoBars span.off { background: rgba(255,255,255,0.2); }
-    #weaponBtn {
-      position: fixed; right: 14px; top: 56px; z-index: 6; width: 68px; height: 42px;
-      border-radius: 10px; border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(15,23,42,0.65); color: #5eead4; font-weight: 900; font-size: 11px; cursor: pointer;
+    #weaponBtn, #gyroBtn, #resetAimBtn {
+      position: fixed; right: 14px; z-index: 6; padding: 6px 10px;
+      border-radius: 10px; font-weight: 900; font-size: 11px; cursor: pointer;
     }
-    #gyroBtn {
-      position: fixed; right: 14px; top: 104px; z-index: 6; padding: 6px 10px;
-      border-radius: 10px; border: 1px solid rgba(56,189,248,0.55);
-      background: rgba(15,23,42,0.65); color: #38bdf8; font-weight: 800; font-size: 11px; cursor: pointer;
+    #weaponBtn { top: 56px; width: 78px; border: 1px solid rgba(255,255,255,0.35); background: rgba(15,23,42,0.65); color: #5eead4; }
+    #gyroBtn { top: 96px; width: 78px; border: 1px solid rgba(56,189,248,0.55); background: rgba(15,23,42,0.65); color: #38bdf8; }
+    #resetAimBtn { top: 136px; width: 78px; border: 1px solid rgba(251,191,36,0.55); background: rgba(15,23,42,0.65); color: #fbbf24; }
+    #gyroDebug {
+      position: fixed; left: 16px; bottom: 140px; z-index: 5; font-size: 11px; color: #cbd5e1;
+      background: rgba(2,6,23,0.65); padding: 4px 8px; border-radius: 6px; pointer-events: none;
     }
 
     #callout {
@@ -118,7 +119,9 @@
     <div id="ammoBars"></div>
   </div>
   <button id="weaponBtn">PISTOL</button>
-  <button id="gyroBtn">GYRO: AUTO</button>
+  <button id="gyroBtn">GYRO: ON</button>
+  <button id="resetAimBtn">CENTER</button>
+  <div id="gyroDebug">GYRO: waiting</div>
   <div id="callout" class="hidden">LOW CHARGE</div>
 
   <button id="aimBtn" class="circle-btn">AIM</button>
@@ -128,7 +131,7 @@
   <div id="overlay">
     <h2>LIGHT WARS WEB AR</h2>
     <p style="max-width:340px;color:#cbd5e1;font-size:14px;">
-      Phone ghumane par gyro se aim/gun turn hogi • Laptop: Drag / A-D / Arrows • AIM • TAG / Space • R Reload.
+      HTTPS par phone ghumane se gyro turn hoga • Laptop: Drag / A-D / Arrows • AIM • TAG / Space • R Reload.
     </p>
     <button id="startBtn">START</button>
   </div>
@@ -140,7 +143,7 @@
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
-    // --- Original-Style Web Audio SFX ---
+    // --- Web Audio SFX (sweep + noise burst) ---
     let audioCtx = null;
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -149,15 +152,30 @@
     function sfxLaser(isPistol) {
       ensureAudio();
       const t = audioCtx.currentTime;
+
       const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const oGain = audioCtx.createGain();
       osc.type = isPistol ? "triangle" : "sawtooth";
-      osc.frequency.setValueAtTime(isPistol ? 1150 : 880, t);
-      osc.frequency.exponentialRampToValueAtTime(isPistol ? 220 : 140, t + (isPistol ? 0.11 : 0.15));
-      gain.gain.setValueAtTime(0.18, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.setValueAtTime(isPistol ? 1320 : 980, t);
+      osc.frequency.exponentialRampToValueAtTime(isPistol ? 190 : 120, t + 0.14);
+      oGain.gain.setValueAtTime(0.32, t);
+      oGain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      osc.connect(oGain); oGain.connect(audioCtx.destination);
       osc.start(t); osc.stop(t + 0.16);
+
+      const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.08), audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = isPistol ? 2400 : 1600;
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.28, t);
+      nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+      noise.connect(filter); filter.connect(nGain); nGain.connect(audioCtx.destination);
+      noise.start(t);
     }
     function sfxHit(destroyed) {
       ensureAudio();
@@ -167,7 +185,7 @@
       osc.type = destroyed ? "square" : "sine";
       osc.frequency.setValueAtTime(destroyed ? 320 : 1450, t);
       osc.frequency.exponentialRampToValueAtTime(destroyed ? 55 : 900, t + (destroyed ? 0.28 : 0.06));
-      gain.gain.setValueAtTime(destroyed ? 0.2 : 0.12, t);
+      gain.gain.setValueAtTime(destroyed ? 0.22 : 0.14, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + (destroyed ? 0.3 : 0.07));
       osc.connect(gain); gain.connect(audioCtx.destination);
       osc.start(t); osc.stop(t + 0.3);
@@ -180,7 +198,7 @@
         const gain = audioCtx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, t + i * 0.18);
-        gain.gain.setValueAtTime(0.12, t + i * 0.18);
+        gain.gain.setValueAtTime(0.14, t + i * 0.18);
         gain.gain.exponentialRampToValueAtTime(0.001, t + i * 0.18 + 0.12);
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(t + i * 0.18); osc.stop(t + i * 0.18 + 0.13);
@@ -194,7 +212,7 @@
       osc.type = "sawtooth";
       osc.frequency.setValueAtTime(130, t);
       osc.frequency.exponentialRampToValueAtTime(42, t + 0.18);
-      gain.gain.setValueAtTime(0.18, t);
+      gain.gain.setValueAtTime(0.2, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
       osc.connect(gain); gain.connect(audioCtx.destination);
       osc.start(t); osc.stop(t + 0.2);
@@ -221,7 +239,7 @@
     const neonCyan = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.7 });
     const redEye = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 1.9 });
 
-    // --- Detailed Sci-Fi Blaster Rig ---
+    // --- Clean Scaled Viewmodel Rig ---
     const viewRig = new THREE.Group();
     const rifleGroup = new THREE.Group();
     const rBody = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.15, 0.76), camoMat);
@@ -268,11 +286,11 @@
     magMesh.visible = false;
 
     viewRig.add(rifleGroup, pistolGroup, rightHand, leftArm, leftGlove, magMesh, muzzleFlash);
+    viewRig.scale.set(0.45, 0.45, 0.45);
     viewRig.position.set(0.32, -0.25, -0.55);
     camera.add(viewRig);
     scene.add(camera);
 
-    // Optional GLB overrides
     let customDroneTemplate = null;
     const gltfLoader = new THREE.GLTFLoader();
     gltfLoader.load("./models/blaster.glb", (gltf) => {
@@ -296,7 +314,7 @@
     };
     let weaponKey = "rifle", ammo = 30, hp = 500, score = 0, wave = 1, paused = false, isAiming = false;
     let reloading = 0, recoil = 0, lastShot = 0, yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0;
-    let gyroEnabled = true, gyroReady = false, baseAlpha = null, baseBeta = null;
+    let gyroEnabled = true, gyroReady = false, lastAlpha = null, lastBeta = null;
     const enemies = [], beams = [];
 
     function syncHud() {
@@ -312,10 +330,9 @@
     }
 
     function makeDrone(index = 0) {
-      // First drones spawn in front arc so they are immediately visible on camera
-      const angle = index < 3 ? (index - 1) * 0.45 : Math.random() * Math.PI * 2;
-      const dist = 5.5 + Math.random() * 2.2;
-      const yBase = -0.15 + Math.random() * 1.3;
+      const angle = index < 3 ? (index - 1) * 0.42 : Math.random() * Math.PI * 2;
+      const dist = 3.4 + Math.random() * 1.6;
+      const yBase = -0.1 + Math.random() * 1.1;
 
       if (customDroneTemplate) {
         const g = customDroneTemplate.clone(true);
@@ -360,7 +377,7 @@
         g.add(p);
         pods.push(p);
       }
-      g.userData = { isBoss: true, hp: 450, maxHp: 450, angle: 0.25, dist: 7.5, yBase: 0.35, pods, shotTimer: 130 };
+      g.userData = { isBoss: true, hp: 450, maxHp: 450, angle: 0.25, dist: 5.2, yBase: 0.35, pods, shotTimer: 130 };
       return g;
     }
 
@@ -458,13 +475,21 @@
       camera.fov = isAiming ? 42 : 65;
       camera.updateProjectionMatrix();
     };
-    document.getElementById("tagBtn").onclick = fire;
+    const tagBtn = document.getElementById("tagBtn");
+    tagBtn.onpointerdown = (e) => { e.preventDefault(); fire(); };
     document.getElementById("reloadBtn").onclick = reload;
     document.getElementById("weaponBtn").onclick = () => switchWeapon();
-    document.getElementById("gyroBtn").onclick = () => {
+    document.getElementById("gyroBtn").onclick = async () => {
+      ensureAudio();
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
+      }
       gyroEnabled = !gyroEnabled;
-      baseAlpha = null; baseBeta = null;
+      lastAlpha = null; lastBeta = null;
       document.getElementById("gyroBtn").textContent = gyroEnabled ? "GYRO: ON" : "GYRO: OFF";
+    };
+    document.getElementById("resetAimBtn").onclick = () => {
+      targetYaw = 0; targetPitch = 0; lastAlpha = null; lastBeta = null;
     };
     document.getElementById("pauseBtn").onclick = () => {
       paused = !paused;
@@ -494,15 +519,22 @@
     function attachGyro() {
       if (gyroReady) return;
       gyroReady = true;
-      window.addEventListener("deviceorientation", e => {
-        if (!gyroEnabled || paused || e.alpha == null || e.beta == null) return;
-        if (baseAlpha == null) { baseAlpha = e.alpha; baseBeta = e.beta; }
-        let dAlpha = e.alpha - baseAlpha;
-        if (dAlpha > 180) dAlpha -= 360;
-        if (dAlpha < -180) dAlpha += 360;
-        targetYaw = -(dAlpha * Math.PI) / 180 * 1.4;
-        targetPitch = Math.max(-0.65, Math.min(0.65, ((e.beta - baseBeta) * Math.PI) / 220));
-      });
+      window.addEventListener("deviceorientation", (e) => {
+        if (e.alpha == null || e.beta == null) return;
+        document.getElementById("gyroDebug").textContent = `A:${e.alpha.toFixed(0)} B:${e.beta.toFixed(0)}`;
+        if (!gyroEnabled || paused) return;
+        if (lastAlpha !== null) {
+          let dA = e.alpha - lastAlpha;
+          if (dA > 180) dA -= 360;
+          if (dA < -180) dA += 360;
+          if (Math.abs(dA) < 45) targetYaw -= (dA * Math.PI) / 180 * 1.35;
+
+          let dB = e.beta - lastBeta;
+          if (Math.abs(dB) < 35) targetPitch = Math.max(-0.65, Math.min(0.65, targetPitch + (dB * Math.PI) / 180 * 0.9));
+        }
+        lastAlpha = e.alpha;
+        lastBeta = e.beta;
+      }, true);
     }
 
     document.getElementById("startBtn").onclick = async () => {
